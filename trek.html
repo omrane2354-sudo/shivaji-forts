@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Fort Trek Guide</title>
 
   <link rel="stylesheet" href="style.css">
@@ -13,11 +14,140 @@
     crossorigin="">
 
   <style>
+    .atlas {
+      margin-bottom: 24px;
+      padding: clamp(16px, 3vw, 30px);
+      border: 1px solid #d9bc8f;
+      border-radius: 24px;
+      background: #fffaf1;
+      box-shadow: 0 6px 20px #69451f18;
+    }
+
+    .atlas h2 {
+      margin: 8px 0;
+      color: #783400;
+    }
+
+    .atlas-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .atlas-viewport {
+      overflow: hidden;
+      border: 1px solid #c5b99d;
+      border-radius: 18px;
+      background: #f4f0e5;
+    }
+
+    #atlas-drawing {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: manipulation;
+    }
+
+    .atlas-pin {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .atlas-pin circle {
+      fill: #a64b0a;
+      stroke: white;
+      stroke-width: 3;
+    }
+
+    .atlas-pin.selected circle,
+    .atlas-pin:focus-visible circle {
+      fill: #246b55;
+      stroke: #fff;
+      stroke-width: 5;
+    }
+
+    .atlas-pin text {
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      pointer-events: none;
+    }
+
+    .atlas-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      border-top: 1px solid #c5b99d;
+    }
+
+    .atlas-controls button,
+    .landmark-option {
+      border: 1px solid #c9a77b;
+      background: #fff8eb;
+      color: #713900;
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .landmark-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .landmark-option {
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .landmark-option.selected {
+      color: white;
+      background: #984000;
+      border-color: #984000;
+    }
+
+    .landmark-detail {
+      margin-top: 16px;
+      padding: 18px;
+      background: #f8e6ca;
+      border-radius: 16px;
+      border: 1px solid #dab98b;
+    }
+
+    .landmark-detail h3 {
+      margin: 5px 0;
+      color: #783400;
+    }
+
+    .landmark-detail p {
+      line-height: 1.55;
+    }
+
+    .landmark-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .landmark-actions a {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      background: #8c3900;
+      color: white;
+    }
+
+    .atlas-note {
+      font-size: 13px;
+      color: #685039;
+      line-height: 1.5;
+    }
+
     #local-fort-map {
       width: 100%;
       height: clamp(320px, 45vw, 480px);
       border-radius: 16px;
-      background: #e3e7dd;
       z-index: 1;
     }
 
@@ -27,18 +157,22 @@
 
     .map-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
-      margin: 14px 0;
+      margin-top: 12px;
     }
 
     .map-actions button {
       border: 1px solid #b77a32;
       border-radius: 24px;
-      padding: 9px 16px;
+      padding: 10px 16px;
       background: #fff8eb;
       color: #783400;
-      font-weight: 600;
+    }
+
+    @media (max-width: 750px) {
+      .atlas-layout {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -54,8 +188,9 @@
 
   <main>
 
-    <!-- Animated mountain scene -->
+    <!-- Animated hero -->
     <section class="trek-hero">
+
       <div class="guide-title">
         <div class="eyebrow">FORT TREK GUIDE</div>
         <h1 id="guide-name">Shivneri</h1>
@@ -65,7 +200,7 @@
       <svg class="mountain-scene"
            viewBox="0 0 720 380"
            role="img"
-           aria-label="Illustrated hiker climbing toward a fort">
+           aria-label="Illustrated hiker climbing a hill">
 
         <defs>
           <linearGradient id="sky" x2="0" y2="1">
@@ -122,6 +257,7 @@
               <path d="M5 -31L13 -20 21 -23"
                     fill="none" stroke="#edb388"
                     stroke-width="5" stroke-linecap="round"/>
+
               <path d="M21 -24L24 -1"
                     stroke="#e5d4b0" stroke-width="2.5"/>
             </g>
@@ -137,33 +273,250 @@
                     fill="none" stroke="#34485c"
                     stroke-width="6" stroke-linecap="round"/>
             </g>
+
           </g>
 
-          <animateMotion
-            dur="12s"
-            repeatCount="indefinite"
+          <animateMotion dur="12s" repeatCount="indefinite"
             path="M35 331Q140 294 240 253
                   Q355 208 470 159Q560 119 630 106"/>
         </g>
       </svg>
     </section>
 
-    <section class="guide-content">
+    <div class="guide-content">
 
-      <!-- NEW: Individual fort map -->
+      <!-- Interactive illustrated landmark map -->
+      <section class="atlas">
+
+        <div class="eyebrow">INTERACTIVE FORT ATLAS</div>
+
+        <h2 id="atlas-title">Fort Landmark Map</h2>
+
+        <p>
+          Select a numbered point to discover a landmark.
+        </p>
+
+        <div class="atlas-layout">
+
+          <div class="atlas-viewport">
+
+            <svg id="atlas-drawing"
+                 viewBox="0 0 560 540"
+                 role="group"
+                 aria-label="Illustrated landmark map">
+
+              <defs>
+                <pattern id="paper-grid"
+                         width="20" height="20"
+                         patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20"
+                        fill="none"
+                        stroke="#bdb5a2"
+                        stroke-width=".5"/>
+                </pattern>
+
+                <pattern id="stone-pattern"
+                         width="8" height="8"
+                         patternUnits="userSpaceOnUse">
+                  <path d="M0 8L8 0"
+                        stroke="#9e927c"
+                        stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <rect width="560" height="540"
+                    fill="#f4f0e5"/>
+
+              <rect width="560" height="540"
+                    fill="url(#paper-grid)"/>
+
+              <g id="atlas-world">
+
+                <!-- Decorative contour lines -->
+                <g fill="none"
+                   stroke="#b7ad98"
+                   stroke-width="1.2">
+
+                  <path d="M-20 80Q90 10 190 48
+                           T405 35Q510 25 590 100"/>
+
+                  <path d="M-20 110Q90 38 195 75
+                           T405 65Q520 55 590 130"/>
+
+                  <path d="M-20 150Q95 65 175 106
+                           T400 98Q510 82 590 160"/>
+
+                  <path d="M-25 200Q55 120 135 143
+                           T330 115Q470 110 590 210"/>
+
+                  <path d="M-20 260Q40 170 100 188
+                           T230 143Q390 100 590 260"/>
+
+                  <path d="M-20 320Q35 220 90 237
+                           T170 195Q400 130 590 320"/>
+
+                  <path d="M-20 390Q45 277 105 290
+                           T190 233Q390 180 590 390"/>
+
+                  <path d="M-20 455Q75 321 137 352
+                           T210 300Q410 230 590 445"/>
+
+                  <path d="M-20 510Q80 390 150 411
+                           T240 359Q425 300 590 510"/>
+
+                  <path d="M45 550Q130 440 200 470
+                           T360 435Q480 390 565 550"/>
+                </g>
+
+                <!-- Illustrative fort area -->
+                <path d="M128 111
+                         Q175 59 251 75
+                         L398 92
+                         Q458 117 429 188
+                         L378 282
+                         Q349 316 337 365
+                         L310 457
+                         Q280 485 242 445
+                         L213 356
+                         Q199 311 169 270
+                         L116 181Z"
+                      fill="#e1dac7"
+                      stroke="#4c473c"
+                      stroke-width="4"/>
+
+                <path d="M145 120
+                         Q195 83 250 94
+                         L394 111
+                         Q431 125 408 175
+                         L360 266
+                         Q324 312 319 354
+                         L293 433
+                         Q270 452 255 422
+                         L231 344
+                         Q208 292 186 257
+                         L137 178Z"
+                      fill="none"
+                      stroke="#706756"
+                      stroke-width="2"
+                      stroke-dasharray="5 5"/>
+
+                <!-- Decorative building symbols -->
+                <g fill="url(#stone-pattern)"
+                   stroke="#776b58"
+                   stroke-width="1.5">
+
+                  <rect x="230" y="114"
+                        width="24" height="19"/>
+
+                  <rect x="262" y="112"
+                        width="31" height="23"/>
+
+                  <rect x="300" y="120"
+                        width="21" height="18"/>
+
+                  <rect x="264" y="370"
+                        width="17" height="30"/>
+
+                  <rect x="287" y="374"
+                        width="14" height="24"/>
+                </g>
+
+                <!-- Compass -->
+                <g transform="translate(508 42)">
+                  <text x="0" y="-13"
+                        text-anchor="middle"
+                        font-size="17"
+                        font-weight="bold"
+                        fill="#40382c">N</text>
+
+                  <path d="M0 -6L-9 23 0 17Z"
+                        fill="#40382c"/>
+
+                  <path d="M0 -6L9 23 0 17Z"
+                        fill="#b9ad96"/>
+                </g>
+
+                <g id="atlas-pins"></g>
+
+              </g>
+
+              <text x="14" y="523"
+                    font-size="11"
+                    fill="#665c49">
+                Illustrative schematic · Not to scale
+              </text>
+
+            </svg>
+
+            <div class="atlas-controls">
+              <button id="atlas-zoom-in">＋ Zoom</button>
+              <button id="atlas-zoom-out">− Zoom</button>
+              <button id="atlas-reset">Reset</button>
+            </div>
+
+          </div>
+
+          <div>
+
+            <h3>Landmarks</h3>
+
+            <div id="landmark-list"
+                 class="landmark-list">
+            </div>
+
+            <article class="landmark-detail"
+                     aria-live="polite">
+
+              <div class="eyebrow">SELECTED POINT</div>
+
+              <h3 id="landmark-name"></h3>
+
+              <p id="landmark-description"></p>
+
+              <div class="landmark-actions">
+
+                <a id="landmark-map-link"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  🗺️ Find location
+                </a>
+
+                <a id="landmark-directions"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  ↗ Directions
+                </a>
+
+              </div>
+
+              <p class="atlas-note">
+                Map searches may return approximate results.
+                Confirm the landmark and public access locally.
+              </p>
+
+            </article>
+
+          </div>
+        </div>
+
+        <p class="atlas-note">
+          This drawing is a visual landmark guide.
+          Point placement and shapes are illustrative.
+          Use the geographic maps below for real locations.
+        </p>
+
+      </section>
+
+      <!-- Individual fort map -->
       <section class="map-card">
-        <div class="eyebrow">FORT EXPLORER</div>
+
+        <div class="eyebrow">GEOGRAPHIC MAP</div>
 
         <h3 id="local-map-title">Shivneri Fort Map</h3>
 
-        <div class="map-legend">
-          <span>🏰 Fort location</span>
-          <span>🔍 Zoom and explore</span>
-        </div>
-
         <div id="local-fort-map"
              role="region"
-             aria-label="Detailed map of the selected fort">
+             aria-label="Geographic map of the selected fort">
         </div>
 
         <div class="map-actions">
@@ -172,14 +525,11 @@
           </button>
         </div>
 
-        <small>
-          Explore the surrounding area using the map controls.
-          Map details depend on available OpenStreetMap data.
-        </small>
       </section>
 
-      <!-- GPS distance -->
+      <!-- GPS -->
       <article class="gps-card">
+
         <div class="gps-icon">📍</div>
 
         <div>
@@ -197,10 +547,12 @@
             Distance is measured in a straight line.
           </small>
         </div>
+
       </article>
 
       <!-- India map -->
       <section class="map-card">
+
         <div class="eyebrow">LOCATION MAP</div>
 
         <h3>India Fort Map</h3>
@@ -212,24 +564,26 @@
 
         <div id="fort-map"
              role="region"
-             aria-label="India map showing your location and the fort">
+             aria-label="Map showing your location and the fort">
         </div>
 
         <p id="map-status" role="status">
-          Select Find My Location to show your position.
+          Find your location to display both markers.
         </p>
 
         <small>
-          Maps use OpenStreetMap. The map provider can see
-          the areas requested when you view the maps.
+          Geographic maps use OpenStreetMap.
+          The provider can see the map areas requested.
         </small>
+
       </section>
 
       <a href="index.html" class="outline-button">
         ← Explore Other Forts
       </a>
 
-    </section>
+    </div>
+
   </main>
 
   <script
@@ -239,5 +593,7 @@
   </script>
 
   <script src="script.js"></script>
+  <script src="landmarks.js"></script>
+
 </body>
 </html>
