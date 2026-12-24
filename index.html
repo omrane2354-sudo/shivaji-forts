@@ -10,7 +10,6 @@
 
   <canvas id="grass-bg" aria-hidden="true"></canvas>
 
-  <!-- Video intro -->
   <div id="intro">
     <video id="v" src="shivaji.mp4"
            autoplay muted playsinline></video>
@@ -19,55 +18,46 @@
     <button id="skip">Skip intro →</button>
   </div>
 
-  <!-- Modern header -->
   <header class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">✦ MARATHA HERITAGE ✦</div>
+    <div class="eyebrow">✦ MARATHA HERITAGE ✦</div>
 
-      <svg class="bhagwa-flag" viewBox="0 0 200 130"
-           role="img" aria-label="Waving saffron flag">
-        <defs>
-          <linearGradient id="saffron">
-            <stop stop-color="#e85b00"/>
-            <stop offset=".45" stop-color="#ffb347"/>
-            <stop offset="1" stop-color="#e85b00"/>
-          </linearGradient>
-        </defs>
+    <svg class="bhagwa-flag" viewBox="0 0 200 130"
+         role="img" aria-label="Waving saffron flag">
+      <defs>
+        <linearGradient id="saffron">
+          <stop stop-color="#e85b00"/>
+          <stop offset=".45" stop-color="#ffb347"/>
+          <stop offset="1" stop-color="#e85b00"/>
+        </linearGradient>
+      </defs>
 
-        <path d="M18 12V123" stroke="#ffd180"
-              stroke-width="6" stroke-linecap="round"/>
-        <circle cx="18" cy="8" r="6" fill="#ffd180"/>
+      <path d="M18 12V123" stroke="#ffd180"
+            stroke-width="6" stroke-linecap="round"/>
+      <circle cx="18" cy="8" r="6" fill="#ffd180"/>
 
-        <path class="flag-cloth" fill="url(#saffron)"
-              d="M22 20 Q95 5 185 45 Q95 65 22 82 Z"/>
-      </svg>
+      <path class="flag-cloth" fill="url(#saffron)"
+            d="M22 20 Q95 5 185 45 Q95 65 22 82 Z"/>
+    </svg>
 
-      <h1>Forts of <span>Chhatrapati Shivaji Maharaj</span></h1>
-
-      <p>Explore the historic forts of Swarajya.</p>
-
-      <div class="hero-badge">🏰 6 Historic Forts</div>
-    </div>
+    <h1>Forts of <span>Chhatrapati Shivaji Maharaj</span></h1>
+    <p>Explore the historic forts of Swarajya.</p>
+    <div class="hero-badge">🏰 6 Historic Forts</div>
   </header>
 
-  <!-- Circular explorer -->
-  <main>
-    <div class="section-heading">
-      <div class="eyebrow">FORT COLLECTION</div>
-      <h2>Explore the Forts</h2>
-      <p>Select a fort to discover its story.</p>
-    </div>
+  <main class="explorer">
+    <div class="eyebrow">FORT COLLECTION</div>
+    <h2>Explore the Forts</h2>
+    <p>Select a rotating fort to discover its trek guide.</p>
 
     <div class="orbit" id="orbit">
       <div class="orbit-ring" aria-hidden="true"></div>
 
       <div class="center-card">
         <div class="center-icon">🏰</div>
-
         <h3 id="fort-name">Shivneri</h3>
         <p id="fort-district">Pune</p>
 
-        <a class="gold-button" id="trek-button"
+        <a id="trek-button" class="gold-button"
            href="trek.html?fort=shivneri">
           Let's Trek →
         </a>

@@ -24,7 +24,7 @@ a {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #ffb347;
+  outline: 3px solid #ffad43;
   outline-offset: 4px;
 }
 
@@ -47,11 +47,9 @@ a:focus-visible {
   text-align: center;
   padding: 32px 18px 38px;
   color: #fff7e8;
-
   background:
     radial-gradient(ellipse at top, #d982304d, transparent 60%),
     linear-gradient(135deg, #21130c, #573017, #24140c);
-
   border-bottom: 3px solid #eaa448;
 }
 
@@ -64,29 +62,25 @@ a:focus-visible {
   pointer-events: none;
 }
 
-.hero-content {
+.hero > * {
   position: relative;
-  max-width: 1000px;
-  margin: auto;
 }
 
 .eyebrow {
+  display: inline-block;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
 .hero .eyebrow,
-.trek-hero .eyebrow {
-  display: inline-block;
+.guide-title .eyebrow {
   color: #ffd18a;
   border: 1px solid #ffd18a55;
   border-radius: 30px;
   padding: 8px 15px;
   background: #ffffff0c;
 }
-
-/* Waving flag */
 
 .bhagwa-flag {
   display: block;
@@ -103,6 +97,7 @@ a:focus-visible {
   0%, 100% {
     d: path("M22 20 Q95 5 185 45 Q95 65 22 82 Z");
   }
+
   50% {
     d: path("M22 20 Q95 40 185 29 Q95 85 22 82 Z");
   }
@@ -135,22 +130,20 @@ a:focus-visible {
 
 /* Circular explorer */
 
-main {
+.explorer {
   position: relative;
   z-index: 1;
-}
-
-body:not(.trek-page) main {
   text-align: center;
   padding: 28px 10px 45px;
 }
 
-.section-heading .eyebrow {
+.explorer .eyebrow,
+.guide-content .eyebrow {
   color: #654013;
 }
 
-.section-heading h2,
-.guide-heading h2 {
+.explorer h2,
+.guide-content h2 {
   font-size: clamp(26px, 4vw, 40px);
   margin: 8px 0;
 }
@@ -200,21 +193,17 @@ body:not(.trek-page) main {
   font-size: clamp(12px, 2vw, 18px);
 }
 
-/* Rotating options */
-
 .fort-option {
   position: absolute;
   transform: translate(-50%, -50%);
   width: clamp(70px, 22%, 140px);
   min-height: clamp(58px, 13vw, 90px);
   padding: 7px 3px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-
   background: linear-gradient(145deg, #fffdf4, #ffdfac);
   border: 1px solid #bd8031;
   border-radius: 18px;
@@ -226,7 +215,7 @@ body:not(.trek-page) main {
   z-index: 3;
 }
 
-.fort-option .option-icon {
+.option-icon {
   font-size: clamp(22px, 4vw, 34px);
 }
 
@@ -251,11 +240,12 @@ body:not(.trek-page) main {
 .gold-button {
   background: linear-gradient(135deg, #c75c08, #843000);
   color: white;
+  border: none;
   box-shadow: 0 4px 12px #71300033;
 }
 
 .gold-button:hover {
-  filter: brightness(1.15);
+  filter: brightness(1.1);
 }
 
 .center-card .gold-button {
@@ -311,20 +301,15 @@ body:not(.trek-page) main {
   to { transform: rotate(360deg); }
 }
 
-/* FULL TREK PAGE */
+/* Trek page */
 
 .trek-page {
   background:
     radial-gradient(ellipse at top, #ffdda5, transparent 55%),
     #f6ead7;
-  color: #302015;
 }
 
-/* Navigation */
-
 .trek-nav {
-  position: relative;
-  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -347,39 +332,36 @@ body:not(.trek-page) main {
   border: 1px solid #ffd18a55;
 }
 
-/* Mountain hero */
+/* Mountain scene */
 
 .trek-hero {
-  position: relative;
-  min-height: 380px;
+  background: #27384d;
   overflow: hidden;
-  background: #45382c;
+}
+
+.guide-title {
+  text-align: center;
+  padding: 25px 15px 5px;
+  color: #fff2dc;
+  background: linear-gradient(#192b42, #27384d);
+}
+
+.guide-title h1 {
+  font-size: clamp(38px, 7vw, 80px);
+  margin: 10px 0 0;
+  line-height: 1.1;
+}
+
+.guide-title p {
+  margin: 8px 0;
+  font-size: 18px;
 }
 
 .mountain-scene {
   display: block;
   width: 100%;
-  height: clamp(320px, 48vw, 600px);
-}
-
-.trek-hero-text {
-  position: absolute;
-  top: 20px;
-  left: clamp(18px, 5vw, 75px);
-  color: white;
-  text-shadow: 0 2px 12px #0007;
-  pointer-events: none;
-}
-
-.trek-hero-text h1 {
-  font-size: clamp(36px, 7vw, 88px);
-  margin: 8px 0;
-  line-height: 1;
-}
-
-.trek-hero-text p {
-  font-size: clamp(15px, 2vw, 22px);
-  margin: 6px 0;
+  max-height: 470px;
+  background: #d58251;
 }
 
 /* Climbing animation */
@@ -423,20 +405,67 @@ body:not(.trek-page) main {
   to { transform: rotate(15deg); }
 }
 
-/* Guide cards */
+/* GPS distance card */
 
-.trek-main {
-  padding-bottom: 45px;
+.gps-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  margin: 20px 0;
+  background: linear-gradient(135deg, #fff8e7, #ffe0ac);
+  border: 1px solid #c88e3d;
+  border-radius: 22px;
+  box-shadow: 0 6px 18px #69451f18;
 }
+
+.gps-icon,
+.guide-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #f7d5a0;
+  font-size: 25px;
+}
+
+.gps-content h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #813900;
+}
+
+#gps-result {
+  line-height: 1.5;
+}
+
+#gps-result.distance-ready {
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 800;
+  color: #783400;
+  margin: 10px 0;
+}
+
+#gps-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.gps-content small {
+  display: block;
+  margin-top: 12px;
+  color: #674c32;
+  line-height: 1.5;
+}
+
+/* Guide cards */
 
 .guide-content {
   max-width: 1100px;
   margin: auto;
-  padding: 30px 18px;
-}
-
-.guide-heading .eyebrow {
-  color: #955118;
+  padding: 30px 18px 45px;
 }
 
 .guide-grid {
@@ -452,21 +481,6 @@ body:not(.trek-page) main {
   border: 1px solid #d9bc8f;
   background: #fffaf1;
   box-shadow: 0 6px 18px #69451f18;
-  transition: transform .2s ease;
-}
-
-.guide-card:hover {
-  transform: translateY(-4px);
-}
-
-.guide-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  background: #f7d5a0;
-  font-size: 25px;
 }
 
 .guide-card h3 {
@@ -481,13 +495,8 @@ body:not(.trek-page) main {
 }
 
 .guide-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
   margin-top: 25px;
 }
-
-/* Mobile */
 
 @media (max-width: 600px) {
   .guide-grid {
@@ -498,12 +507,9 @@ body:not(.trek-page) main {
     display: none;
   }
 
-  .trek-hero {
-    min-height: 300px;
-  }
-
   .center-card {
     border-radius: 16px;
+    padding: 8px 4px;
   }
 
   .center-icon {
@@ -518,12 +524,15 @@ body:not(.trek-page) main {
     border-radius: 13px;
   }
 
-  .guide-card {
+  .guide-card,
+  .gps-card {
     padding: 18px;
   }
-}
 
-/* Reduced motion */
+  .gps-card {
+    flex-direction: column;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .flag-cloth,
@@ -533,9 +542,5 @@ body:not(.trek-page) main {
   .leg-back,
   .hiker-arm {
     animation: none;
-  }
-
-  .guide-card {
-    transition: none;
   }
 }
