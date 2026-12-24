@@ -1,0 +1,4 @@
+body { margin: 0; font-family: sans-serif; background: #fdf6ec; color: #222; }
+header { background: #b84a00; color: white; text-align: center; padding: 30px; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 20px; }
+.card { background: white; border-left: 5px solid #b84a00; padding: 16px; }
