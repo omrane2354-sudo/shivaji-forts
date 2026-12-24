@@ -600,3 +600,16 @@ small {
     animation: none;
   }
 }
+.trek-hero {
+  width: 100%;
+  overflow: hidden;
+}
+
+.trek-hero .mountain-scene {
+  display: block;
+  width: 100% !important;
+  height: clamp(280px, 42vw, 720px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0;
+}
