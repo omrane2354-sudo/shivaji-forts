@@ -10,7 +10,8 @@
   <canvas id="grass-bg" aria-hidden="true"></canvas>
 
   <div id="intro">
-    <video id="v" src="shivaji.mp4" autoplay muted playsinline></video>
+    <video id="v" src="shivaji.mp4"
+           autoplay muted playsinline></video>
 
     <button id="sound" aria-label="Turn sound on">
       <span class="sound-icon">🔊</span>
@@ -20,6 +21,32 @@
   </div>
 
   <header>
+    <svg class="bhagwa-flag"
+         viewBox="0 0 200 130"
+         role="img"
+         aria-label="Waving Bhagwa saffron flag">
+
+      <defs>
+        <linearGradient id="saffron">
+          <stop offset="0%" stop-color="#ff8c00"/>
+          <stop offset="35%" stop-color="#ffb347"/>
+          <stop offset="70%" stop-color="#ff8000"/>
+          <stop offset="100%" stop-color="#e65100"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M18 12 V123"
+            stroke="#ffd180"
+            stroke-width="6"
+            stroke-linecap="round"/>
+
+      <circle cx="18" cy="8" r="6" fill="#ffd180"/>
+
+      <path class="flag-cloth"
+            fill="url(#saffron)"
+            d="M22 20 Q95 5 185 45 Q95 65 22 82 Z"/>
+    </svg>
+
     <h1>Forts of Chhatrapati Shivaji Maharaj</h1>
   </header>
 
