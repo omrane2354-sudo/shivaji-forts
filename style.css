@@ -28,7 +28,7 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-/* Grass background */
+/* Grass */
 
 #grass-bg {
   position: fixed;
@@ -257,6 +257,7 @@ a:focus-visible {
   color: #783400;
   border: 1px solid #b77a32;
   background: #fff8eb;
+  margin-top: 24px;
 }
 
 /* Video intro */
@@ -265,7 +266,7 @@ a:focus-visible {
   position: fixed;
   inset: 0;
   background: black;
-  z-index: 10;
+  z-index: 100;
 }
 
 #intro video {
@@ -304,9 +305,7 @@ a:focus-visible {
 /* Trek page */
 
 .trek-page {
-  background:
-    radial-gradient(ellipse at top, #ffdda5, transparent 55%),
-    #f6ead7;
+  background: linear-gradient(135deg, #ffdda5, #f6ead7 55%);
 }
 
 .trek-nav {
@@ -361,10 +360,7 @@ a:focus-visible {
   display: block;
   width: 100%;
   max-height: 470px;
-  background: #d58251;
 }
-
-/* Climbing animation */
 
 .hiker-body {
   animation: hiker-bob .55s ease-in-out infinite alternate;
@@ -405,7 +401,7 @@ a:focus-visible {
   to { transform: rotate(15deg); }
 }
 
-/* GPS distance card */
+/* GPS card */
 
 .gps-card {
   display: flex;
@@ -431,7 +427,7 @@ a:focus-visible {
   font-size: 25px;
 }
 
-.gps-content h3 {
+.gps-card h3 {
   margin: 0;
   font-size: 24px;
   color: #813900;
@@ -445,7 +441,6 @@ a:focus-visible {
   font-size: clamp(24px, 4vw, 38px);
   font-weight: 800;
   color: #783400;
-  margin: 10px 0;
 }
 
 #gps-button:disabled {
@@ -453,11 +448,75 @@ a:focus-visible {
   cursor: wait;
 }
 
-.gps-content small {
+small {
   display: block;
   margin-top: 12px;
   color: #674c32;
   line-height: 1.5;
+}
+
+/* Interactive map */
+
+.map-card {
+  padding: 24px;
+  background: #fffaf1;
+  border: 1px solid #d9bc8f;
+  border-radius: 22px;
+  box-shadow: 0 6px 18px #69451f18;
+}
+
+.map-card h3 {
+  margin: 8px 0 12px;
+  font-size: clamp(24px, 4vw, 34px);
+  color: #813900;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.map-legend span {
+  padding: 6px 12px;
+  background: #f7e5c9;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#fort-map {
+  width: 100%;
+  height: clamp(320px, 50vw, 500px);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e3e7dd;
+  z-index: 1;
+}
+
+#map-status {
+  color: #674c32;
+  line-height: 1.5;
+}
+
+/* Custom map markers */
+
+.you-marker {
+  background: #287aff;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px #287aff33;
+}
+
+.fort-marker {
+  display: grid;
+  place-items: center;
+  background: #b84a00;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px #0005;
+  font-size: 19px;
 }
 
 /* Guide cards */
@@ -494,10 +553,6 @@ a:focus-visible {
   margin: 0;
 }
 
-.guide-actions {
-  margin-top: 25px;
-}
-
 @media (max-width: 600px) {
   .guide-grid {
     grid-template-columns: 1fr;
@@ -525,7 +580,8 @@ a:focus-visible {
   }
 
   .guide-card,
-  .gps-card {
+  .gps-card,
+  .map-card {
     padding: 18px;
   }
 

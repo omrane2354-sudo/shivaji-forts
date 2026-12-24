@@ -1,5 +1,5 @@
 // Fort database
-// Coordinates represent approximate points at each fort.
+// Approximate fort coordinates
 
 const forts = [
   {
@@ -39,7 +39,7 @@ const forts = [
     history:
       "Rajgad was an important capital of Swarajya before the capital moved to Raigad.",
     terrain:
-      "A large Sahyadri hill fort with long ramparts and steep sections. Check local trail conditions before visiting."
+      "A large Sahyadri hill fort with long ramparts and steep sections. Check local trail conditions."
   },
   {
     id: "sinhagad",
@@ -50,7 +50,7 @@ const forts = [
     lat: 18.36566,
     lng: 73.75527,
     history:
-      "Sinhagad is remembered for the 1670 battle led by Tanaji Malusare, who lost his life during the recapture.",
+      "Sinhagad is remembered for the 1670 battle led by Tanaji Malusare.",
     terrain:
       "A hill fort with walking trails, historic gateways and panoramic views. Trail steepness varies by route."
   },
@@ -84,7 +84,7 @@ const forts = [
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* MAIN PAGE */
+/* HOME PAGE */
 
 const orbit = document.getElementById("orbit");
 
@@ -105,7 +105,9 @@ if (orbit) {
     button.className = "fort-option";
 
     button.innerHTML = `
-      <span class="option-icon" aria-hidden="true">${fort.icon}</span>
+      <span class="option-icon" aria-hidden="true">
+        ${fort.icon}
+      </span>
       <span>${fort.name}</span>
     `;
 
@@ -119,7 +121,8 @@ if (orbit) {
     const fort = forts[index];
 
     document.getElementById("fort-name").textContent = fort.name;
-    document.getElementById("fort-district").textContent = fort.district;
+    document.getElementById("fort-district").textContent =
+      fort.district;
 
     document.getElementById("trek-button").href =
       "trek.html?fort=" + fort.id;
@@ -185,8 +188,8 @@ if (orbit) {
 /* TREK PAGE */
 
 if (document.querySelector(".trek-page")) {
-  const id = new URLSearchParams(location.search).get("fort");
 
+  const id = new URLSearchParams(location.search).get("fort");
   const fort = forts.find(item => item.id === id) || forts[0];
 
   document.title = fort.name + " | Fort Trek Guide";
@@ -209,21 +212,84 @@ if (document.querySelector(".trek-page")) {
 
   function updateSceneMotion() {
     if (motion.matches) {
-      scene.pauseAnimations();
+      scene.pauseAnimations?.();
     } else {
-      scene.unpauseAnimations();
+      scene.unpauseAnimations?.();
     }
   }
 
   updateSceneMotion();
   motion.addEventListener("change", updateSceneMotion);
 
-  /* GPS DISTANCE CALCULATOR */
+  /* INDIA MAP */
+
+  let map = null;
+  let userMarker = null;
+  let distanceLine = null;
+  let accuracyCircle = null;
+
+  const fortPosition = [fort.lat, fort.lng];
+  const mapStatus = document.getElementById("map-status");
+
+  if (typeof L !== "undefined") {
+
+    // Start with a view of India.
+    map = L.map("fort-map", {
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer(
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">' +
+          'OpenStreetMap</a> contributors'
+      }
+    ).addTo(map);
+
+    map.fitBounds(
+      [[7, 68], [37, 97]],
+      { padding: [15, 15] }
+    );
+
+    const fortIcon = L.divIcon({
+      className: "fort-marker",
+      html: "🏰",
+      iconSize: [34, 34],
+      iconAnchor: [17, 17]
+    });
+
+    L.marker(fortPosition, {
+      icon: fortIcon,
+      title: fort.name + " Fort",
+      alt: fort.name + " Fort"
+    })
+      .addTo(map)
+      .bindPopup(fort.name + " Fort<br>" + fort.location);
+
+    mapStatus.textContent =
+      "Fort marked: " + fort.name +
+      ". Find your location to show both markers.";
+
+    // Handle layout changes on mobile.
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => map.invalidateSize())
+        .observe(document.getElementById("fort-map"));
+    }
+
+  } else {
+    document.getElementById("fort-map").hidden = true;
+
+    mapStatus.textContent =
+      "The map could not load. Check your internet connection and refresh.";
+  }
+
+  /* DISTANCE CALCULATION */
 
   const gpsButton = document.getElementById("gps-button");
   const gpsResult = document.getElementById("gps-result");
 
-  // Haversine formula calculates straight-line distance in km.
   function calculateDistance(lat1, lng1, lat2, lng2) {
     const earthRadius = 6371;
     const radians = degrees => degrees * Math.PI / 180;
@@ -244,6 +310,8 @@ if (document.querySelector(".trek-page")) {
       Math.sqrt(1 - safeA)
     );
   }
+
+  /* FIND MY LOCATION */
 
   gpsButton.onclick = () => {
     gpsResult.classList.remove("distance-ready");
@@ -267,9 +335,13 @@ if (document.querySelector(".trek-page")) {
       "Please allow location access when your browser asks.";
 
     navigator.geolocation.getCurrentPosition(
+
       position => {
         const userLat = position.coords.latitude;
         const userLng = position.coords.longitude;
+        const accuracy = position.coords.accuracy;
+
+        const userPosition = [userLat, userLng];
 
         const distance = calculateDistance(
           userLat,
@@ -284,21 +356,80 @@ if (document.querySelector(".trek-page")) {
         gpsResult.classList.add("distance-ready");
 
         gpsButton.disabled = false;
-        gpsButton.textContent = "📍 Update Distance";
+        gpsButton.textContent = "📍 Update Location";
+
+        /* SHOW USER AND FORT ON MAP */
+
+        if (map && typeof L !== "undefined") {
+
+          if (userMarker) map.removeLayer(userMarker);
+          if (distanceLine) map.removeLayer(distanceLine);
+          if (accuracyCircle) map.removeLayer(accuracyCircle);
+
+          const youIcon = L.divIcon({
+            className: "you-marker",
+            html: "",
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+          });
+
+          userMarker = L.marker(userPosition, {
+            icon: youIcon,
+            title: "Your location",
+            alt: "Your location"
+          })
+            .addTo(map)
+            .bindPopup("You are here");
+
+          // Device-reported location accuracy.
+          accuracyCircle = L.circle(userPosition, {
+            radius: accuracy,
+            color: "#287aff",
+            fillColor: "#287aff",
+            fillOpacity: 0.1,
+            weight: 1
+          }).addTo(map);
+
+          // Dotted straight line.
+          distanceLine = L.polyline(
+            [userPosition, fortPosition],
+            {
+              color: "#b84a00",
+              weight: 3,
+              dashArray: "8, 10"
+            }
+          ).addTo(map);
+
+          distanceLine.bindTooltip(
+            "≈ " + distance.toFixed(1) + " km"
+          );
+
+          // Zoom to show both locations.
+          map.fitBounds(
+            L.latLngBounds([userPosition, fortPosition]),
+            {
+              padding: [45, 45],
+              maxZoom: 15
+            }
+          );
+
+          mapStatus.textContent =
+            "🔵 You • 🏰 " + fort.name +
+            " • ≈ " + distance.toFixed(1) +
+            " km straight-line distance.";
+        }
       },
 
       error => {
-        gpsResult.classList.remove("distance-ready");
-
         if (error.code === 1) {
           gpsResult.textContent =
-            "Location permission was denied. Allow location in your browser settings and try again.";
+            "Location permission was denied. Allow location in browser settings.";
         } else if (error.code === 2) {
           gpsResult.textContent =
-            "Your location is unavailable. Check your device's location settings.";
+            "Location unavailable. Check your device's location settings.";
         } else if (error.code === 3) {
           gpsResult.textContent =
-            "Finding your location took too long. Please try again.";
+            "Location request timed out. Please try again.";
         } else {
           gpsResult.textContent =
             "Could not determine your location.";
@@ -347,9 +478,7 @@ if (intro) {
   video.onended = closeIntro;
   video.onerror = closeIntro;
 
-  if (video.error) {
-    closeIntro();
-  }
+  if (video.error) closeIntro();
 }
 
 /* WAVING GRASS */
@@ -396,10 +525,6 @@ if (canvas) {
           color: colors[Math.floor(Math.random() * 4)]
         })
       );
-
-      if (motion.matches) {
-        drawGrass(0);
-      }
     }
 
     function drawGrass(time) {
@@ -441,18 +566,16 @@ if (canvas) {
     }
 
     resizeGrass();
-    addEventListener("resize", resizeGrass);
+    requestAnimationFrame(drawGrass);
 
-    if (!motion.matches) {
-      requestAnimationFrame(drawGrass);
-    }
+    addEventListener("resize", () => {
+      resizeGrass();
+
+      if (motion.matches) drawGrass(0);
+    });
 
     motion.addEventListener("change", () => {
-      if (motion.matches) {
-        drawGrass(0);
-      } else {
-        requestAnimationFrame(drawGrass);
-      }
+      requestAnimationFrame(drawGrass);
     });
   }
 }
