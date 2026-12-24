@@ -613,3 +613,32 @@ small {
   max-height: none !important;
   margin: 0;
 }
+body.trek-page {
+  background:
+    radial-gradient(ellipse at top left, #f4e2b8, transparent 45%),
+    radial-gradient(ellipse at bottom right, #a6bf91, transparent 55%),
+    linear-gradient(135deg, #e8edda, #c5d6b5);
+  background-attachment: fixed;
+  color: #283524;
+}
+
+.trek-page .map-card,
+.trek-page .atlas {
+  background: #fffaf0;
+  border: 1px solid #a8b995;
+  box-shadow: 0 8px 24px rgba(44, 70, 35, 0.12);
+}
+
+.trek-page .guide-content {
+  background: transparent;
+}
+
+.trek-page .outline-button {
+  background: #35583c;
+  color: #fff4dc;
+  border-color: #35583c;
+}
+
+.trek-page .outline-button:hover {
+  background: #27452d;
+}
