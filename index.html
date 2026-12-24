@@ -5,38 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forts of Shivaji Maharaj</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    #intro { position: fixed; inset: 0; background: black; z-index: 10; }
-    #intro video { width: 100%; height: 100%; object-fit: contain; }
-    #intro button { position: absolute; right: 20px; padding: 12px 24px; font-size: 16px; background: #ff9933; border: 0; cursor: pointer; }
-    #sound { bottom: 30px; }
-    #skip { top: 20px; }
-  </style>
 </head>
 <body>
-    <canvas id="grass-bg" aria-hidden="true"></canvas>
+  <canvas id="grass-bg" aria-hidden="true"></canvas>
+
   <div id="intro">
     <video id="v" src="shivaji.mp4" autoplay muted playsinline></video>
-    <button id="sound">🔊 Turn sound on</button>
+
+    <button id="sound" aria-label="Turn sound on">
+      <span class="sound-icon">🔊</span>
+    </button>
+
     <button id="skip">Skip</button>
   </div>
 
   <header>
     <h1>Forts of Chhatrapati Shivaji Maharaj</h1>
   </header>
+
   <main id="forts"></main>
 
   <script src="script.js"></script>
-  <script>
-    const intro = document.getElementById("intro");
-    const v = document.getElementById("v");
-    const sound = document.getElementById("sound");
-    const close = () => { v.pause(); intro.remove(); };
-
-    sound.onclick = () => { v.muted = false; v.currentTime = 0; v.play(); sound.hidden = true; };
-    document.getElementById("skip").onclick = close;
-    v.onended = close;
-    v.onerror = close;
-  </script>
 </body>
 </html>
