@@ -368,6 +368,28 @@
     </section>
 
     <div class="guide-content">
+        <section class="ai-scanner">
+  <div class="eyebrow">AI LANDMARK SCANNER</div>
+
+  <h2>📷 Identify a Landmark</h2>
+
+  <p>Upload a photo of a temple, memorial or historic structure.</p>
+
+  <label for="ai-photo">Choose a photo</label>
+  <input id="ai-photo" type="file"
+         accept="image/jpeg,image/png,image/webp">
+
+  <button id="ai-scan" class="gold-button" type="button">
+    ✨ Scan with AI
+  </button>
+
+  <p id="ai-status" role="status" aria-live="polite"></p>
+
+  <div id="ai-results" hidden>
+    <h3>Possible matches</h3>
+    <div id="ai-matches"></div>
+  </div>
+</section>
 
       <!-- Interactive landmark map -->
       <section class="atlas">
@@ -808,5 +830,6 @@
   </script>
 
   <script src="script.js"></script>
+  <script type="module" src="./landmark-ai.js"></script>
 </body>
 </html>

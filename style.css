@@ -665,3 +665,55 @@ body.trek-page {
   color: #fff4dc;
   border-color: #35583c;
 }
+.ai-scanner {
+  padding: clamp(18px, 3vw, 32px);
+  margin: 24px 0;
+  background: linear-gradient(135deg, #fffaf0, #e5eedb);
+  border: 1px solid #a8b995;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px #2c46231f;
+}
+
+.ai-scanner h2 {
+  color: #35583c;
+  margin: 10px 0;
+}
+
+.ai-scanner label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+#ai-photo {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: white;
+  border: 1px dashed #829671;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+#ai-scan:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#ai-status {
+  color: #405337;
+  line-height: 1.5;
+}
+
+.ai-match {
+  padding: 16px;
+  margin: 10px 0;
+  background: #fffaf1;
+  border: 1px solid #c7d2b7;
+  border-radius: 14px;
+}
+
+.ai-match h4 {
+  margin: 0 0 8px;
+  color: #783400;
+}
