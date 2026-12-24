@@ -1,6 +1,3 @@
-// Fort database
-// Approximate fort coordinates
-
 const forts = [
   {
     id: "shivneri",
@@ -9,11 +6,7 @@ const forts = [
     location: "Junnar, Pune",
     icon: "🏰",
     lat: 19.1990,
-    lng: 73.8595,
-    history:
-      "Shivneri is the birthplace of Chhatrapati Shivaji Maharaj, born in 1630.",
-    terrain:
-      "A historic hill fort with stone steps, gateways and views of the hills around Junnar."
+    lng: 73.8595
   },
   {
     id: "raigad",
@@ -22,11 +15,7 @@ const forts = [
     location: "Near Mahad, Raigad",
     icon: "👑",
     lat: 18.23582,
-    lng: 73.44656,
-    history:
-      "Raigad served as the capital of Swarajya. Shivaji Maharaj was crowned here in 1674.",
-    terrain:
-      "Explore the royal complex, gateways and Jagadishwar Temple. Check ropeway operation before visiting."
+    lng: 73.44656
   },
   {
     id: "rajgad",
@@ -35,11 +24,7 @@ const forts = [
     location: "Pune district",
     icon: "⛰️",
     lat: 18.24599,
-    lng: 73.68219,
-    history:
-      "Rajgad was an important capital of Swarajya before the capital moved to Raigad.",
-    terrain:
-      "A large Sahyadri hill fort with long ramparts and steep sections. Check local trail conditions."
+    lng: 73.68219
   },
   {
     id: "sinhagad",
@@ -48,11 +33,7 @@ const forts = [
     location: "Near Pune",
     icon: "🏔️",
     lat: 18.36566,
-    lng: 73.75527,
-    history:
-      "Sinhagad is remembered for the 1670 battle led by Tanaji Malusare.",
-    terrain:
-      "A hill fort with walking trails, historic gateways and panoramic views. Trail steepness varies by route."
+    lng: 73.75527
   },
   {
     id: "pratapgad",
@@ -61,11 +42,7 @@ const forts = [
     location: "Near Mahabaleshwar, Satara",
     icon: "🚩",
     lat: 17.93622,
-    lng: 73.57761,
-    history:
-      "Pratapgad is associated with the 1659 encounter between Shivaji Maharaj and Afzal Khan.",
-    terrain:
-      "A hilltop fort with stone steps, fort walls, gateways and Bhavani Temple."
+    lng: 73.57761
   },
   {
     id: "sindhudurg",
@@ -74,15 +51,13 @@ const forts = [
     location: "Malvan coast",
     icon: "🌊",
     lat: 16.04377,
-    lng: 73.46142,
-    history:
-      "Sindhudurg is a 17th-century sea fort built during the reign of Shivaji Maharaj.",
-    terrain:
-      "This sea fort is reached by boat. Check boat availability and sea conditions before visiting."
+    lng: 73.46142
   }
 ];
 
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const motion = matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
 
 /* HOME PAGE */
 
@@ -112,6 +87,7 @@ if (orbit) {
     `;
 
     button.onclick = () => selectFort(index);
+
     options.appendChild(button);
 
     return button;
@@ -120,7 +96,9 @@ if (orbit) {
   function selectFort(index) {
     const fort = forts[index];
 
-    document.getElementById("fort-name").textContent = fort.name;
+    document.getElementById("fort-name").textContent =
+      fort.name;
+
     document.getElementById("fort-district").textContent =
       fort.district;
 
@@ -188,8 +166,8 @@ if (orbit) {
 /* TREK PAGE */
 
 if (document.querySelector(".trek-page")) {
-
   const id = new URLSearchParams(location.search).get("fort");
+
   const fort = forts.find(item => item.id === id) || forts[0];
 
   document.title = fort.name + " | Fort Trek Guide";
@@ -199,12 +177,6 @@ if (document.querySelector(".trek-page")) {
 
   document.getElementById("guide-location").textContent =
     "📍 " + fort.location;
-
-  document.getElementById("guide-history").textContent =
-    fort.history;
-
-  document.getElementById("guide-terrain").textContent =
-    fort.terrain;
 
   /* Mountain animation */
 
@@ -221,7 +193,7 @@ if (document.querySelector(".trek-page")) {
   updateSceneMotion();
   motion.addEventListener("change", updateSceneMotion);
 
-  /* INDIA MAP */
+  /* Interactive India map */
 
   let map = null;
   let userMarker = null;
@@ -232,8 +204,6 @@ if (document.querySelector(".trek-page")) {
   const mapStatus = document.getElementById("map-status");
 
   if (typeof L !== "undefined") {
-
-    // Start with a view of India.
     map = L.map("fort-map", {
       scrollWheelZoom: false
     });
@@ -269,23 +239,20 @@ if (document.querySelector(".trek-page")) {
       .bindPopup(fort.name + " Fort<br>" + fort.location);
 
     mapStatus.textContent =
-      "Fort marked: " + fort.name +
-      ". Find your location to show both markers.";
+      fort.name + " is marked on the map.";
 
-    // Handle layout changes on mobile.
     if ("ResizeObserver" in window) {
       new ResizeObserver(() => map.invalidateSize())
         .observe(document.getElementById("fort-map"));
     }
-
   } else {
     document.getElementById("fort-map").hidden = true;
 
     mapStatus.textContent =
-      "The map could not load. Check your internet connection and refresh.";
+      "Map unavailable. Check your internet connection.";
   }
 
-  /* DISTANCE CALCULATION */
+  /* GPS distance */
 
   const gpsButton = document.getElementById("gps-button");
   const gpsResult = document.getElementById("gps-result");
@@ -311,8 +278,6 @@ if (document.querySelector(".trek-page")) {
     );
   }
 
-  /* FIND MY LOCATION */
-
   gpsButton.onclick = () => {
     gpsResult.classList.remove("distance-ready");
 
@@ -332,10 +297,9 @@ if (document.querySelector(".trek-page")) {
     gpsButton.textContent = "Finding location…";
 
     gpsResult.textContent =
-      "Please allow location access when your browser asks.";
+      "Allow location access when your browser asks.";
 
     navigator.geolocation.getCurrentPosition(
-
       position => {
         const userLat = position.coords.latitude;
         const userLng = position.coords.longitude;
@@ -358,10 +322,7 @@ if (document.querySelector(".trek-page")) {
         gpsButton.disabled = false;
         gpsButton.textContent = "📍 Update Location";
 
-        /* SHOW USER AND FORT ON MAP */
-
         if (map && typeof L !== "undefined") {
-
           if (userMarker) map.removeLayer(userMarker);
           if (distanceLine) map.removeLayer(distanceLine);
           if (accuracyCircle) map.removeLayer(accuracyCircle);
@@ -381,7 +342,6 @@ if (document.querySelector(".trek-page")) {
             .addTo(map)
             .bindPopup("You are here");
 
-          // Device-reported location accuracy.
           accuracyCircle = L.circle(userPosition, {
             radius: accuracy,
             color: "#287aff",
@@ -390,7 +350,6 @@ if (document.querySelector(".trek-page")) {
             weight: 1
           }).addTo(map);
 
-          // Dotted straight line.
           distanceLine = L.polyline(
             [userPosition, fortPosition],
             {
@@ -404,7 +363,6 @@ if (document.querySelector(".trek-page")) {
             "≈ " + distance.toFixed(1) + " km"
           );
 
-          // Zoom to show both locations.
           map.fitBounds(
             L.latLngBounds([userPosition, fortPosition]),
             {
@@ -423,7 +381,7 @@ if (document.querySelector(".trek-page")) {
       error => {
         if (error.code === 1) {
           gpsResult.textContent =
-            "Location permission was denied. Allow location in browser settings.";
+            "Location permission was denied. Check your browser settings.";
         } else if (error.code === 2) {
           gpsResult.textContent =
             "Location unavailable. Check your device's location settings.";
@@ -493,6 +451,7 @@ if (canvas) {
     let width = 0;
     let height = 0;
     let sky;
+    let frame = null;
 
     function resizeGrass() {
       width = innerWidth;
@@ -560,22 +519,27 @@ if (canvas) {
         ctx.fill();
       }
 
-      if (!motion.matches) {
-        requestAnimationFrame(drawGrass);
+      frame = motion.matches
+        ? null
+        : requestAnimationFrame(drawGrass);
+    }
+
+    function refreshGrass() {
+      if (frame !== null) {
+        cancelAnimationFrame(frame);
       }
+
+      frame = requestAnimationFrame(drawGrass);
     }
 
     resizeGrass();
-    requestAnimationFrame(drawGrass);
+    refreshGrass();
 
     addEventListener("resize", () => {
       resizeGrass();
-
-      if (motion.matches) drawGrass(0);
+      refreshGrass();
     });
 
-    motion.addEventListener("change", () => {
-      requestAnimationFrame(drawGrass);
-    });
+    motion.addEventListener("change", refreshGrass);
   }
 }
