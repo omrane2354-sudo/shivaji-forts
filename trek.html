@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fort Trek Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="trek-page">
+
+  <nav class="trek-nav">
+    <a href="index.html" class="back-button">← Back to Forts</a>
+    <span>MARATHA HERITAGE</span>
+  </nav>
+
+  <main class="trek-main">
+
+    <!-- Animated mountain scene -->
+    <section class="trek-hero">
+
+      <svg class="mountain-scene"
+           viewBox="0 0 720 380"
+           preserveAspectRatio="xMidYMid slice"
+           role="img"
+           aria-label="An animated hiker climbing a mountain">
+
+        <defs>
+          <linearGradient id="sky-gradient" x2="0" y2="1">
+            <stop stop-color="#192b42"/>
+            <stop offset=".55" stop-color="#d97742"/>
+            <stop offset="1" stop-color="#ffd695"/>
+          </linearGradient>
+
+          <linearGradient id="hill-gradient" x2=".4" y2="1">
+            <stop stop-color="#617a3f"/>
+            <stop offset="1" stop-color="#243821"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Sky and sun -->
+        <rect width="720" height="380" fill="url(#sky-gradient)"/>
+        <circle cx="580" cy="78" r="35" fill="#ffe1a3"/>
+
+        <!-- Distant mountains -->
+        <path d="M0 230L95 125 165 184 265 95
+                 370 185 460 120 590 205 720 115V380H0Z"
+              fill="#806b73"/>
+
+        <path d="M0 290L115 185 205 240 320 150
+                 425 230 560 155 720 220V380H0Z"
+              fill="#596354"/>
+
+        <!-- Main hillside -->
+        <path d="M0 350
+                 Q120 310 240 260
+                 Q355 215 470 166
+                 Q600 110 720 95
+                 V380H0Z"
+              fill="url(#hill-gradient)"/>
+
+        <!-- Trail -->
+        <path d="M35 336
+                 Q140 299 240 258
+                 Q355 213 470 164
+                 Q560 124 650 110"
+              fill="none" stroke="#c9a16c"
+              stroke-width="12" stroke-linecap="round"/>
+
+        <!-- Fort silhouette -->
+        <g id="scene-fort" fill="#49372b">
+          <path d="M610 111V77H622V65H634V77H649
+                   V65H661V77H676V65H688V77H705V105Z"/>
+          <path d="M640 105V92Q650 78 660 92V105Z"
+                fill="#aa7850"/>
+        </g>
+
+        <!-- Animated climber -->
+        <g class="climber">
+
+          <g class="hiker-body">
+            <!-- Backpack -->
+            <rect x="-15" y="-34" width="13" height="23"
+                  rx="5" fill="#9e4424"/>
+
+            <!-- Head -->
+            <circle cx="4" cy="-42" r="7" fill="#edb388"/>
+            <path d="M-3 -44Q0 -53 10 -46L12 -42H-3Z"
+                  fill="#ffb33c"/>
+
+            <!-- Torso -->
+            <path d="M-3 -35L10 -33 3 -12 -10 -15Z"
+                  fill="#ffb13c"/>
+
+            <!-- Arms -->
+            <g class="hiker-arm">
+              <path d="M5 -31L13 -20 21 -23"
+                    fill="none" stroke="#edb388"
+                    stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Trekking pole -->
+            <path d="M21 -24L24 -1"
+                  stroke="#d9c9a8" stroke-width="2.5"
+                  stroke-linecap="round"/>
+
+            <!-- Legs -->
+            <g class="leg-front">
+              <path d="M-1 -14L9 -7 14 -1"
+                    fill="none" stroke="#263748"
+                    stroke-width="6" stroke-linecap="round"/>
+              <path d="M13 -1H19"
+                    stroke="#24201c" stroke-width="5"
+                    stroke-linecap="round"/>
+            </g>
+
+            <g class="leg-back">
+              <path d="M-7 -14L-11 -6 -17 -1"
+                    fill="none" stroke="#34485c"
+                    stroke-width="6" stroke-linecap="round"/>
+              <path d="M-18 -1H-12"
+                    stroke="#24201c" stroke-width="5"
+                    stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <animateMotion
+            dur="10s"
+            repeatCount="indefinite"
+            path="M35 331 Q140 294 240 253
+                  Q355 208 470 159
+                  Q560 119 630 106"/>
+        </g>
+
+      </svg>
+
+      <div class="trek-hero-text">
+        <div class="eyebrow">FORT TREK GUIDE</div>
+        <h1 id="guide-name">Shivneri</h1>
+        <p id="guide-location">📍 Junnar, Pune</p>
+      </div>
+    </section>
+
+    <!-- Fort guide -->
+    <section class="guide-content">
+
+      <div class="guide-heading">
+        <div class="eyebrow">DISCOVER THE FORT</div>
+        <h2>Your Trek Guide</h2>
+      </div>
+
+      <div class="guide-grid">
+
+        <article class="guide-card">
+          <div class="guide-icon">📜</div>
+          <h3>History</h3>
+          <p id="guide-history"></p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-icon">⛰️</div>
+          <h3>Visit Experience</h3>
+          <p id="guide-terrain"></p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-icon">🎒</div>
+          <h3>What to Carry</h3>
+          <p>
+            Water, comfortable walking shoes, snacks,
+            a charged phone and weather-appropriate clothing.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-icon">🛡️</div>
+          <h3>Safety</h3>
+          <p>
+            Check local access and weather before visiting.
+            Go with a trusted adult or experienced guide.
+            Stay on marked paths and avoid slippery edges.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="guide-actions">
+        <a id="tourism-link" class="gold-button"
+           target="_blank" rel="noopener noreferrer">
+          Official Tourism Guide ↗
+        </a>
+
+        <a href="index.html" class="outline-button">
+          Explore Other Forts
+        </a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

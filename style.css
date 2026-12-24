@@ -6,30 +6,26 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #272015;
+  color: #302015;
   background: #c8e6ad;
 }
 
-button {
+button, a {
   font: inherit;
+}
+
+button {
   cursor: pointer;
 }
 
-.icon-library {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+a {
+  text-decoration: none;
 }
 
-.line-icon {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffb347;
+  outline-offset: 4px;
 }
 
 /* Grass background */
@@ -49,13 +45,13 @@ button {
   position: relative;
   overflow: hidden;
   text-align: center;
-  color: #fff7e8;
   padding: 32px 18px 38px;
+  color: #fff7e8;
+
   background:
-    radial-gradient(ellipse at 50% 5%,
-      #e998394d, transparent 55%),
-    linear-gradient(135deg,
-      #21130c, #573017 55%, #24140c);
+    radial-gradient(ellipse at top, #d982304d, transparent 60%),
+    linear-gradient(135deg, #21130c, #573017, #24140c);
+
   border-bottom: 3px solid #eaa448;
 }
 
@@ -63,9 +59,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(
-    #ffd18a28 1px, transparent 1px
-  );
+  background-image: radial-gradient(#ffd18a28 1px, transparent 1px);
   background-size: 22px 22px;
   pointer-events: none;
 }
@@ -76,21 +70,23 @@ button {
   margin: auto;
 }
 
-.eyebrow,
-.section-label {
+.eyebrow {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
-.eyebrow {
+.hero .eyebrow,
+.trek-hero .eyebrow {
   display: inline-block;
   color: #ffd18a;
   border: 1px solid #ffd18a55;
-  background: #ffffff0c;
   border-radius: 30px;
   padding: 8px 15px;
+  background: #ffffff0c;
 }
+
+/* Waving flag */
 
 .bhagwa-flag {
   display: block;
@@ -107,7 +103,6 @@ button {
   0%, 100% {
     d: path("M22 20 Q95 5 185 45 Q95 65 22 82 Z");
   }
-
   50% {
     d: path("M22 20 Q95 40 185 29 Q95 85 22 82 Z");
   }
@@ -125,47 +120,40 @@ button {
   color: #ffc478;
 }
 
-.hero-description {
+.hero p {
   color: #f0d8bb;
-  font-size: clamp(15px, 2vw, 19px);
-  margin: 15px 0;
 }
 
 .hero-badge {
   display: inline-block;
-  background: #ffffff12;
+  padding: 8px 16px;
   border: 1px solid #ffd18a44;
   border-radius: 30px;
-  padding: 8px 16px;
+  background: #ffffff12;
   color: #ffdc9d;
-  font-size: 14px;
 }
 
-/* Explorer */
+/* Circular explorer */
 
 main {
   position: relative;
   z-index: 1;
-  padding: 28px 10px 45px;
-  text-align: center;
 }
 
-.section-label {
-  margin: 0;
+body:not(.trek-page) main {
+  text-align: center;
+  padding: 28px 10px 45px;
+}
+
+.section-heading .eyebrow {
   color: #654013;
 }
 
-.section-heading h2 {
-  margin: 7px 0;
+.section-heading h2,
+.guide-heading h2 {
   font-size: clamp(26px, 4vw, 40px);
-  color: #30200e;
+  margin: 8px 0;
 }
-
-.section-heading > p:last-child {
-  color: #354322;
-}
-
-/* Circular orbit */
 
 .orbit {
   position: relative;
@@ -181,203 +169,104 @@ main {
   pointer-events: none;
 }
 
-/* Center card */
-
 .center-card {
   position: absolute;
-  left: 50%;
   top: 50%;
+  left: 50%;
   transform: translate(-50%, -50%);
-  width: 39%;
-  padding: clamp(10px, 2vw, 24px);
+  width: 38%;
+  padding: clamp(8px, 2vw, 24px);
+  border: 1px solid #c88e3d;
   border-radius: 24px;
   background: linear-gradient(145deg, #fffdf6, #ffe9c9);
-  border: 1px solid #c88e3d;
   box-shadow: 0 8px 24px #49300e35;
   z-index: 2;
 }
 
-.center-icon,
-.dialog-icon {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #cf6512, #873500);
-  color: #fff5e1;
-  border-radius: 16px;
-}
-
 .center-icon {
-  width: clamp(30px, 7vw, 54px);
-  height: clamp(30px, 7vw, 54px);
-  margin: 0 auto 8px;
-}
-
-.center-icon .line-icon {
-  width: 60%;
-  height: 60%;
+  font-size: clamp(22px, 5vw, 38px);
 }
 
 .center-card h3 {
-  margin: 0;
+  margin: 5px 0;
   font-size: clamp(16px, 3.5vw, 30px);
   color: #783400;
 }
 
-#fort-district {
-  color: #96500e;
-  font-weight: 700;
-}
-
 .center-card p {
-  margin: 6px 0 0;
+  margin: 5px 0 10px;
+  font-weight: 600;
+  color: #96500e;
+  font-size: clamp(12px, 2vw, 18px);
 }
 
-#fort-info {
-  font-size: clamp(11px, 1.8vw, 16px);
-  line-height: 1.35;
-}
-
-/* Let's Trek button */
-
-#trek-button {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border: none;
-  border-radius: 30px;
-  color: white;
-  background: linear-gradient(135deg, #c75c08, #843000);
-  font-weight: 700;
-  font-size: clamp(12px, 2vw, 16px);
-  box-shadow: 0 4px 10px #a94a0033;
-}
-
-#trek-button:hover {
-  filter: brightness(1.15);
-}
-
-/* Rotating fort icons */
+/* Rotating options */
 
 .fort-option {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: clamp(72px, 22%, 142px);
+  width: clamp(70px, 22%, 140px);
   min-height: clamp(58px, 13vw, 90px);
-  padding: 8px 4px;
+  padding: 7px 3px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
+
   background: linear-gradient(145deg, #fffdf4, #ffdfac);
-  color: #813900;
   border: 1px solid #bd8031;
   border-radius: 18px;
+  color: #813900;
   box-shadow: 0 5px 14px #39250c35;
-  font-weight: 700;
   font-size: clamp(11px, 2.3vw, 18px);
-  z-index: 3;
+  font-weight: 700;
   white-space: nowrap;
+  z-index: 3;
 }
 
-.fort-option .line-icon {
-  width: clamp(22px, 4vw, 34px);
-  height: clamp(22px, 4vw, 34px);
+.fort-option .option-icon {
+  font-size: clamp(22px, 4vw, 34px);
 }
 
 .fort-option.active {
   background: linear-gradient(135deg, #c75c08, #843000);
-  color: #fff5df;
+  color: white;
   border-color: #ffd080;
   box-shadow: 0 0 16px #ff9c0060;
 }
 
-/* Modern trek details window */
+/* Buttons */
 
-#trek-dialog {
-  width: min(92%, 490px);
-  max-height: 88vh;
-  overflow: auto;
-  padding: 26px;
-  border: 1px solid #d69b4a;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #fffdf6, #fff0d9);
-  color: #30200e;
-  box-shadow: 0 20px 70px #0005;
-}
-
-#trek-dialog::backdrop {
-  background: #160c05b8;
-  backdrop-filter: blur(5px);
-}
-
-.dialog-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 15px;
-}
-
-.dialog-icon {
-  width: 58px;
-  height: 58px;
-}
-
-.dialog-icon .line-icon {
-  width: 34px;
-  height: 34px;
-}
-
-#close-dialog {
-  width: 36px;
-  height: 36px;
-  border: 1px solid #d7b17d;
-  background: #fff7e9;
-  color: #663400;
-  border-radius: 50%;
-}
-
-#detail-name {
-  font-size: 36px;
-  margin: 7px 0;
-  color: #793500;
-}
-
-.location-badge {
+.gold-button,
+.outline-button,
+.back-button {
   display: inline-block;
-  margin: 0;
-  padding: 7px 13px;
-  border-radius: 20px;
-  background: #f5d5a3;
-  color: #713500;
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.detail-section {
-  margin-top: 19px;
-  border-top: 1px solid #dbb887;
-}
-
-.detail-section h3 {
-  margin: 14px 0 5px;
-  color: #874000;
-}
-
-.detail-section p {
-  margin: 0;
-  line-height: 1.55;
-}
-
-.tourism-link {
-  display: block;
-  text-align: center;
-  margin-top: 22px;
-  padding: 13px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #b84a00, #783000);
-  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
   font-weight: 700;
-  text-decoration: none;
+}
+
+.gold-button {
+  background: linear-gradient(135deg, #c75c08, #843000);
+  color: white;
+  box-shadow: 0 4px 12px #71300033;
+}
+
+.gold-button:hover {
+  filter: brightness(1.15);
+}
+
+.center-card .gold-button {
+  font-size: clamp(11px, 2vw, 16px);
+  padding: 9px 12px;
+}
+
+.outline-button {
+  color: #783400;
+  border: 1px solid #b77a32;
+  background: #fff8eb;
 }
 
 /* Video intro */
@@ -398,9 +287,9 @@ main {
 #intro button {
   position: absolute;
   right: 20px;
-  border: 1px solid #ffe0a0;
   background: #ffad43;
   color: #29170d;
+  border: 1px solid #ffe0a0;
 }
 
 #skip {
@@ -419,39 +308,234 @@ main {
 }
 
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
+  to { transform: rotate(360deg); }
+}
+
+/* FULL TREK PAGE */
+
+.trek-page {
+  background:
+    radial-gradient(ellipse at top, #ffdda5, transparent 55%),
+    #f6ead7;
+  color: #302015;
+}
+
+/* Navigation */
+
+.trek-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px clamp(15px, 4vw, 60px);
+  background: #26170f;
+  color: #ffd18a;
+}
+
+.trek-nav span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.back-button {
+  padding: 9px 16px;
+  color: #ffe1b0;
+  background: #ffffff12;
+  border: 1px solid #ffd18a55;
+}
+
+/* Mountain hero */
+
+.trek-hero {
+  position: relative;
+  min-height: 380px;
+  overflow: hidden;
+  background: #45382c;
+}
+
+.mountain-scene {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 48vw, 600px);
+}
+
+.trek-hero-text {
+  position: absolute;
+  top: 20px;
+  left: clamp(18px, 5vw, 75px);
+  color: white;
+  text-shadow: 0 2px 12px #0007;
+  pointer-events: none;
+}
+
+.trek-hero-text h1 {
+  font-size: clamp(36px, 7vw, 88px);
+  margin: 8px 0;
+  line-height: 1;
+}
+
+.trek-hero-text p {
+  font-size: clamp(15px, 2vw, 22px);
+  margin: 6px 0;
+}
+
+/* Climbing animation */
+
+.hiker-body {
+  animation: hiker-bob .55s ease-in-out infinite alternate;
+}
+
+.leg-front {
+  transform-origin: -1px -14px;
+  animation: step-front .55s ease-in-out infinite alternate;
+}
+
+.leg-back {
+  transform-origin: -7px -14px;
+  animation: step-back .55s ease-in-out infinite alternate;
+}
+
+.hiker-arm {
+  transform-origin: 5px -31px;
+  animation: arm-step .55s ease-in-out infinite alternate;
+}
+
+@keyframes hiker-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+
+@keyframes step-front {
+  from { transform: rotate(-25deg); }
+  to { transform: rotate(25deg); }
+}
+
+@keyframes step-back {
+  from { transform: rotate(25deg); }
+  to { transform: rotate(-25deg); }
+}
+
+@keyframes arm-step {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(15deg); }
+}
+
+/* Guide cards */
+
+.trek-main {
+  padding-bottom: 45px;
+}
+
+.guide-content {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 18px;
+}
+
+.guide-heading .eyebrow {
+  color: #955118;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.guide-card {
+  padding: 24px;
+  border-radius: 22px;
+  border: 1px solid #d9bc8f;
+  background: #fffaf1;
+  box-shadow: 0 6px 18px #69451f18;
+  transition: transform .2s ease;
+}
+
+.guide-card:hover {
+  transform: translateY(-4px);
+}
+
+.guide-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #f7d5a0;
+  font-size: 25px;
+}
+
+.guide-card h3 {
+  color: #813900;
+  margin: 14px 0 8px;
+  font-size: 23px;
+}
+
+.guide-card p {
+  line-height: 1.65;
+  margin: 0;
+}
+
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .guide-grid {
+    grid-template-columns: 1fr;
   }
-}
 
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid #ff9b27;
-  outline-offset: 3px;
-}
+  .trek-nav span {
+    display: none;
+  }
 
-@media (max-width: 420px) {
+  .trek-hero {
+    min-height: 300px;
+  }
+
+  .center-card {
+    border-radius: 16px;
+  }
+
   .center-icon {
     display: none;
   }
 
-  #fort-info {
-    display: none;
+  .center-card .gold-button {
+    padding: 8px;
   }
 
-  .center-card {
-    padding: 10px 5px;
+  .fort-option {
+    border-radius: 13px;
   }
 
-  #trek-button {
-    margin-top: 8px;
-    padding: 8px 9px;
+  .guide-card {
+    padding: 18px;
   }
 }
 
+/* Reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   .flag-cloth,
-  #sound {
+  #sound,
+  .hiker-body,
+  .leg-front,
+  .leg-back,
+  .hiker-arm {
     animation: none;
+  }
+
+  .guide-card {
+    transition: none;
   }
 }

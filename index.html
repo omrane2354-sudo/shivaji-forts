@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#29170d">
   <title>Forts of Chhatrapati Shivaji Maharaj</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -16,62 +15,22 @@
     <video id="v" src="shivaji.mp4"
            autoplay muted playsinline></video>
 
-    <button id="sound" aria-label="Turn sound on">
-      🔊
-    </button>
-
+    <button id="sound" aria-label="Turn sound on">🔊</button>
     <button id="skip">Skip intro →</button>
   </div>
 
-  <!-- Icon library -->
-  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg"
-       aria-hidden="true">
-
-    <symbol id="icon-fort" viewBox="0 0 24 24">
-      <path d="M3 21V5h3v3h3V5h3v6h3V5h3v3h3V5h1v16z"/>
-      <path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
-    </symbol>
-
-    <symbol id="icon-crown" viewBox="0 0 24 24">
-      <path d="m3 7 5 5 4-8 4 8 5-5-2 12H5z"/>
-      <path d="M5 22h14"/>
-    </symbol>
-
-    <symbol id="icon-mountain" viewBox="0 0 24 24">
-      <path d="m2 20 8-15 6 10 3-5 4 10z"/>
-      <path d="m7 11 3 2 3-2"/>
-    </symbol>
-
-    <symbol id="icon-peak" viewBox="0 0 24 24">
-      <path d="m2 20 10-17 10 17z"/>
-      <path d="m8 10 4 3 4-3"/>
-    </symbol>
-
-    <symbol id="icon-flag" viewBox="0 0 24 24">
-      <path d="M5 22V3M5 4c5-5 9 5 15 0v10c-6 5-10-5-15 0"/>
-    </symbol>
-
-    <symbol id="icon-sea" viewBox="0 0 24 24">
-      <path d="M5 13V5h3v3h3V5h3v3h3V5h3v8"/>
-      <path d="M2 16q3-3 6 0t6 0 6 0 3 0"/>
-      <path d="M2 21q3-3 6 0t6 0 6 0 3 0"/>
-    </symbol>
-  </svg>
-
-  <!-- Header -->
+  <!-- Modern header -->
   <header class="hero">
     <div class="hero-content">
-
       <div class="eyebrow">✦ MARATHA HERITAGE ✦</div>
 
       <svg class="bhagwa-flag" viewBox="0 0 200 130"
            role="img" aria-label="Waving saffron flag">
         <defs>
           <linearGradient id="saffron">
-            <stop offset="0%" stop-color="#e85b00"/>
-            <stop offset="45%" stop-color="#ffb347"/>
-            <stop offset="70%" stop-color="#ff8500"/>
-            <stop offset="100%" stop-color="#e85b00"/>
+            <stop stop-color="#e85b00"/>
+            <stop offset=".45" stop-color="#ffb347"/>
+            <stop offset="1" stop-color="#e85b00"/>
           </linearGradient>
         </defs>
 
@@ -83,94 +42,40 @@
               d="M22 20 Q95 5 185 45 Q95 65 22 82 Z"/>
       </svg>
 
-      <h1>
-        Forts of
-        <span>Chhatrapati Shivaji Maharaj</span>
-      </h1>
+      <h1>Forts of <span>Chhatrapati Shivaji Maharaj</span></h1>
 
-      <p class="hero-description">
-        Explore the historic forts of Swarajya.
-      </p>
+      <p>Explore the historic forts of Swarajya.</p>
 
       <div class="hero-badge">🏰 6 Historic Forts</div>
     </div>
   </header>
 
-  <!-- Rotating fort options -->
+  <!-- Circular explorer -->
   <main>
     <div class="section-heading">
-      <p class="section-label">FORT COLLECTION</p>
+      <div class="eyebrow">FORT COLLECTION</div>
       <h2>Explore the Forts</h2>
-      <p>Select a fort to begin exploring.</p>
+      <p>Select a fort to discover its story.</p>
     </div>
 
     <div class="orbit" id="orbit">
       <div class="orbit-ring" aria-hidden="true"></div>
 
       <div class="center-card">
-        <div class="center-icon">
-          <svg class="line-icon" aria-hidden="true">
-            <use id="selected-icon" href="#icon-fort"/>
-          </svg>
-        </div>
+        <div class="center-icon">🏰</div>
 
         <h3 id="fort-name">Shivneri</h3>
         <p id="fort-district">Pune</p>
-        <p id="fort-info">Birthplace of Shivaji Maharaj (1630).</p>
 
-        <button id="trek-button">
+        <a class="gold-button" id="trek-button"
+           href="trek.html?fort=shivneri">
           Let's Trek →
-        </button>
+        </a>
       </div>
 
       <div id="fort-options"></div>
     </div>
   </main>
-
-  <!-- Trek details window -->
-  <dialog id="trek-dialog">
-    <div class="dialog-header">
-      <div class="dialog-icon">
-        <svg class="line-icon" aria-hidden="true">
-          <use id="detail-icon" href="#icon-fort"/>
-        </svg>
-      </div>
-
-      <button id="close-dialog" aria-label="Close details">
-        ✕
-      </button>
-    </div>
-
-    <p class="section-label">FORT GUIDE</p>
-
-    <h2 id="detail-name"></h2>
-
-    <p class="location-badge" id="detail-location"></p>
-
-    <div class="detail-section">
-      <h3>📜 History</h3>
-      <p id="detail-history"></p>
-    </div>
-
-    <div class="detail-section">
-      <h3>⛰️ Visit experience</h3>
-      <p id="detail-terrain"></p>
-    </div>
-
-    <div class="detail-section">
-      <h3>🎒 Trek preparation</h3>
-      <p>
-        Carry water, suitable shoes and a charged phone.
-        Check weather, trail access and local advisories
-        before visiting. Avoid exposed paths in bad weather.
-      </p>
-    </div>
-
-    <a id="tourism-link" class="tourism-link"
-       target="_blank" rel="noopener noreferrer">
-      Official tourism information ↗
-    </a>
-  </dialog>
 
   <script src="script.js"></script>
 </body>
