@@ -17,18 +17,13 @@
            autoplay muted playsinline></video>
 
     <button id="sound" aria-label="Turn sound on">
-      <svg class="sound-icon" viewBox="0 0 24 24"
-           fill="none" stroke="currentColor" stroke-width="2"
-           aria-hidden="true">
-        <path d="M3 9h4l5-4v14l-5-4H3z"/>
-        <path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>
-      </svg>
+      🔊
     </button>
 
     <button id="skip">Skip intro →</button>
   </div>
 
-  <!-- Reusable icons -->
+  <!-- Icon library -->
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg"
        aria-hidden="true">
 
@@ -63,15 +58,11 @@
     </symbol>
   </svg>
 
-  <!-- Modern header -->
+  <!-- Header -->
   <header class="hero">
     <div class="hero-content">
 
-      <div class="eyebrow">
-        <span class="gold-dot"></span>
-        MARATHA HERITAGE
-        <span class="gold-dot"></span>
-      </div>
+      <div class="eyebrow">✦ MARATHA HERITAGE ✦</div>
 
       <svg class="bhagwa-flag" viewBox="0 0 200 130"
            role="img" aria-label="Waving saffron flag">
@@ -82,15 +73,9 @@
             <stop offset="70%" stop-color="#ff8500"/>
             <stop offset="100%" stop-color="#e85b00"/>
           </linearGradient>
-
-          <linearGradient id="pole">
-            <stop offset="0%" stop-color="#b77a21"/>
-            <stop offset="50%" stop-color="#ffe0a0"/>
-            <stop offset="100%" stop-color="#b77a21"/>
-          </linearGradient>
         </defs>
 
-        <path d="M18 12V123" stroke="url(#pole)"
+        <path d="M18 12V123" stroke="#ffd180"
               stroke-width="6" stroke-linecap="round"/>
         <circle cx="18" cy="8" r="6" fill="#ffd180"/>
 
@@ -107,28 +92,22 @@
         Explore the historic forts of Swarajya.
       </p>
 
-      <div class="hero-badge">
-        <svg class="line-icon" aria-hidden="true">
-          <use href="#icon-fort"/>
-        </svg>
-        6 Historic Forts
-      </div>
+      <div class="hero-badge">🏰 6 Historic Forts</div>
     </div>
   </header>
 
-  <!-- Circular fort explorer -->
+  <!-- Rotating fort options -->
   <main>
     <div class="section-heading">
       <p class="section-label">FORT COLLECTION</p>
       <h2>Explore the Forts</h2>
-      <p>Select an icon to discover its history.</p>
+      <p>Select a fort to begin exploring.</p>
     </div>
 
     <div class="orbit" id="orbit">
-
       <div class="orbit-ring" aria-hidden="true"></div>
 
-      <div class="center-card" aria-live="polite">
+      <div class="center-card">
         <div class="center-icon">
           <svg class="line-icon" aria-hidden="true">
             <use id="selected-icon" href="#icon-fort"/>
@@ -137,14 +116,61 @@
 
         <h3 id="fort-name">Shivneri</h3>
         <p id="fort-district">Pune</p>
-        <p id="fort-info">
-          Birthplace of Shivaji Maharaj (1630).
-        </p>
+        <p id="fort-info">Birthplace of Shivaji Maharaj (1630).</p>
+
+        <button id="trek-button">
+          Let's Trek →
+        </button>
       </div>
 
       <div id="fort-options"></div>
     </div>
   </main>
+
+  <!-- Trek details window -->
+  <dialog id="trek-dialog">
+    <div class="dialog-header">
+      <div class="dialog-icon">
+        <svg class="line-icon" aria-hidden="true">
+          <use id="detail-icon" href="#icon-fort"/>
+        </svg>
+      </div>
+
+      <button id="close-dialog" aria-label="Close details">
+        ✕
+      </button>
+    </div>
+
+    <p class="section-label">FORT GUIDE</p>
+
+    <h2 id="detail-name"></h2>
+
+    <p class="location-badge" id="detail-location"></p>
+
+    <div class="detail-section">
+      <h3>📜 History</h3>
+      <p id="detail-history"></p>
+    </div>
+
+    <div class="detail-section">
+      <h3>⛰️ Visit experience</h3>
+      <p id="detail-terrain"></p>
+    </div>
+
+    <div class="detail-section">
+      <h3>🎒 Trek preparation</h3>
+      <p>
+        Carry water, suitable shoes and a charged phone.
+        Check weather, trail access and local advisories
+        before visiting. Avoid exposed paths in bad weather.
+      </p>
+    </div>
+
+    <a id="tourism-link" class="tourism-link"
+       target="_blank" rel="noopener noreferrer">
+      Official tourism information ↗
+    </a>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

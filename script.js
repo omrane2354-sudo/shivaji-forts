@@ -1,47 +1,61 @@
-// Fort information and icons
+// Fort information
 
 const forts = [
   {
     name: "Shivneri",
     district: "Pune",
+    location: "Junnar, Pune",
     icon: "icon-fort",
-    info: "Birthplace of Shivaji Maharaj (1630)."
+    info: "Birthplace of Shivaji Maharaj (1630).",
+    terrain: "A hill fort near Junnar with historic gateways, stone steps and views of the surrounding hills.",
+    link: "https://maharashtratourism.gov.in/fort/shivneri/"
   },
   {
     name: "Raigad",
     district: "Raigad",
+    location: "Near Mahad, Raigad",
     icon: "icon-crown",
-    info: "Capital of Swarajya and site of the 1674 coronation."
+    info: "Capital of Swarajya and site of the 1674 coronation.",
+    terrain: "Explore the historic hilltop complex, including the royal area and Jagadishwar Temple. Access options include trekking and the ropeway when operating.",
+    link: "https://maharashtratourism.gov.in/districts/raigad/"
   },
   {
     name: "Rajgad",
     district: "Pune",
+    location: "Pune district",
     icon: "icon-mountain",
-    info: "Capital of Swarajya before Raigad."
+    info: "Capital of Swarajya before Raigad.",
+    terrain: "A Sahyadri hill fort with long fort walls and steep sections. Choose a route suited to your experience and check local conditions.",
+    link: "https://maharashtratourism.gov.in/fort/rajgad/"
   },
   {
     name: "Sinhagad",
     district: "Pune",
+    location: "Near Pune",
     icon: "icon-peak",
-    info: "Tanaji Malusare died retaking it in 1670."
+    info: "Tanaji Malusare died retaking it in 1670.",
+    terrain: "A historic hill fort with walking trails and scenic viewpoints. Some routes are steeper than others.",
+    link: "https://maharashtratourism.gov.in/fort/sinhagad/"
   },
   {
     name: "Pratapgad",
     district: "Satara",
+    location: "Near Mahabaleshwar, Satara",
     icon: "icon-flag",
-    info: "Site of the 1659 battle with Afzal Khan."
+    info: "Site of the 1659 battle with Afzal Khan.",
+    terrain: "Explore the hilltop fortifications, gateways and Bhavani Temple. Expect uneven stone surfaces and steps.",
+    link: "https://maharashtratourism.gov.in/fort/pratapgad/"
   },
   {
     name: "Sindhudurg",
     district: "Sindhudurg",
+    location: "Malvan coast",
     icon: "icon-sea",
-    info: "Sea fort off Malvan, begun in 1664."
+    info: "Sea fort off Malvan, begun in 1664.",
+    terrain: "A coastal sea fort reached by boat. Check boat availability and sea conditions before planning a visit.",
+    link: "https://maharashtratourism.gov.in/fort/sindhudurg/"
   }
 ];
-
-const motion = matchMedia(
-  "(prefers-reduced-motion: reduce)"
-);
 
 // Circular fort explorer
 
@@ -49,12 +63,16 @@ const orbit = document.getElementById("orbit");
 const ring = document.querySelector(".orbit-ring");
 const options = document.getElementById("fort-options");
 
+const motion = matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+let selected = 0;
 let angle = -Math.PI / 2;
 let lastTime = null;
 let center = 0;
 let radius = 0;
 
-// Rotation speed
 const rotationSpeed = 0.00018;
 
 const buttons = forts.map((fort, index) => {
@@ -77,6 +95,8 @@ const buttons = forts.map((fort, index) => {
 });
 
 function selectFort(index) {
+  selected = index;
+
   const fort = forts[index];
 
   document.getElementById("fort-name").textContent =
@@ -93,11 +113,7 @@ function selectFort(index) {
 
   buttons.forEach((button, i) => {
     button.classList.toggle("active", i === index);
-
-    button.setAttribute(
-      "aria-pressed",
-      String(i === index)
-    );
+    button.setAttribute("aria-pressed", String(i === index));
   });
 }
 
@@ -121,8 +137,7 @@ function resizeOrbit() {
 
 function positionForts() {
   buttons.forEach((button, i) => {
-    const a =
-      angle + i * Math.PI * 2 / forts.length;
+    const a = angle + i * Math.PI * 2 / forts.length;
 
     button.style.left =
       center + Math.cos(a) * radius + "px";
@@ -141,9 +156,8 @@ function rotateForts(time) {
 
   if (!motion.matches) {
     angle += delta * rotationSpeed;
+    positionForts();
   }
-
-  positionForts();
 
   requestAnimationFrame(rotateForts);
 }
@@ -154,6 +168,53 @@ resizeOrbit();
 addEventListener("resize", resizeOrbit);
 
 requestAnimationFrame(rotateForts);
+
+// Let's Trek details
+
+const dialog = document.getElementById("trek-dialog");
+
+document.getElementById("trek-button").onclick = () => {
+  const fort = forts[selected];
+
+  document.getElementById("detail-name").textContent =
+    fort.name;
+
+  document.getElementById("detail-location").textContent =
+    "📍 " + fort.location;
+
+  document.getElementById("detail-history").textContent =
+    fort.info;
+
+  document.getElementById("detail-terrain").textContent =
+    fort.terrain;
+
+  document.getElementById("detail-icon")
+    .setAttribute("href", "#" + fort.icon);
+
+  document.getElementById("tourism-link").href =
+    fort.link;
+
+  dialog.showModal();
+};
+
+document.getElementById("close-dialog").onclick = () => {
+  dialog.close();
+};
+
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) {
+    const rect = dialog.getBoundingClientRect();
+
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    ) {
+      dialog.close();
+    }
+  }
+});
 
 // Video intro
 
@@ -174,10 +235,7 @@ sound.onclick = async () => {
     await video.play();
     sound.style.display = "none";
   } catch {
-    sound.setAttribute(
-      "aria-label",
-      "Try playing sound"
-    );
+    sound.setAttribute("aria-label", "Try playing sound");
   }
 };
 
@@ -190,7 +248,7 @@ if (video.error) {
   closeIntro();
 }
 
-// Animated grass background
+// Waving grass
 
 const canvas = document.getElementById("grass-bg");
 const ctx = canvas.getContext("2d");
@@ -211,10 +269,7 @@ function resizeGrass() {
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  sky = ctx.createLinearGradient(
-    0, 0, 0, height
-  );
-
+  sky = ctx.createLinearGradient(0, 0, 0, height);
   sky.addColorStop(0, "#e1efc6");
   sky.addColorStop(1, "#8bbb58");
 
@@ -235,7 +290,7 @@ function resizeGrass() {
         Math.floor(Math.random() * colors.length)
       ]
     })
-  ).sort((a, b) => a.y - b.y);
+  );
 }
 
 function drawGrass(time) {
@@ -250,7 +305,6 @@ function drawGrass(time) {
       * b.h * 0.3;
 
     ctx.fillStyle = b.color;
-
     ctx.beginPath();
 
     ctx.moveTo(b.x - 2, b.y);
