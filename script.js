@@ -1,3 +1,6 @@
+// Fort database
+// Approximate coordinates of each fort.
+
 const forts = [
   {
     id: "shivneri",
@@ -59,7 +62,9 @@ const motion = matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
-/* HOME PAGE */
+/* =========================
+   HOME PAGE
+========================= */
 
 const orbit = document.getElementById("orbit");
 
@@ -107,13 +112,18 @@ if (orbit) {
 
     buttons.forEach((button, i) => {
       button.classList.toggle("active", i === index);
-      button.setAttribute("aria-pressed", String(i === index));
+
+      button.setAttribute(
+        "aria-pressed",
+        String(i === index)
+      );
     });
   }
 
   function positionForts() {
     buttons.forEach((button, i) => {
-      const a = angle + i * Math.PI * 2 / forts.length;
+      const a =
+        angle + i * Math.PI * 2 / forts.length;
 
       button.style.left =
         center + Math.cos(a) * radius + "px";
@@ -131,10 +141,14 @@ if (orbit) {
       buttons[0].offsetHeight
     );
 
-    radius = Math.max(0, center - buttonSize / 2 - 4);
+    radius = Math.max(
+      0,
+      center - buttonSize / 2 - 4
+    );
 
     ring.style.width = radius * 2 + "px";
     ring.style.height = radius * 2 + "px";
+
     ring.style.left = center - radius + "px";
     ring.style.top = center - radius + "px";
 
@@ -163,14 +177,22 @@ if (orbit) {
   requestAnimationFrame(rotateForts);
 }
 
-/* TREK PAGE */
+/* =========================
+   TREK PAGE
+========================= */
 
 if (document.querySelector(".trek-page")) {
-  const id = new URLSearchParams(location.search).get("fort");
 
-  const fort = forts.find(item => item.id === id) || forts[0];
+  const id = new URLSearchParams(
+    location.search
+  ).get("fort");
 
-  document.title = fort.name + " | Fort Trek Guide";
+  const fort = forts.find(
+    item => item.id === id
+  ) || forts[0];
+
+  document.title =
+    fort.name + " | Fort Trek Guide";
 
   document.getElementById("guide-name").textContent =
     fort.name;
@@ -178,9 +200,12 @@ if (document.querySelector(".trek-page")) {
   document.getElementById("guide-location").textContent =
     "📍 " + fort.location;
 
-  /* Mountain animation */
+  document.getElementById("local-map-title").textContent =
+    fort.name + " Fort Map";
 
-  const scene = document.querySelector(".mountain-scene");
+  const scene = document.querySelector(
+    ".mountain-scene"
+  );
 
   function updateSceneMotion() {
     if (motion.matches) {
@@ -191,75 +216,172 @@ if (document.querySelector(".trek-page")) {
   }
 
   updateSceneMotion();
-  motion.addEventListener("change", updateSceneMotion);
 
-  /* Interactive India map */
+  motion.addEventListener(
+    "change",
+    updateSceneMotion
+  );
 
-  let map = null;
+  const fortPosition = [
+    fort.lat,
+    fort.lng
+  ];
+
+  let localMap = null;
+  let indiaMap = null;
   let userMarker = null;
-  let distanceLine = null;
   let accuracyCircle = null;
+  let distanceLine = null;
 
-  const fortPosition = [fort.lat, fort.lng];
-  const mapStatus = document.getElementById("map-status");
+  const mapStatus =
+    document.getElementById("map-status");
+
+  /* =========================
+     INDIVIDUAL FORT MAP
+  ========================= */
 
   if (typeof L !== "undefined") {
-    map = L.map("fort-map", {
-      scrollWheelZoom: false
-    });
 
-    L.tileLayer(
-      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        maxZoom: 19,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">' +
-          'OpenStreetMap</a> contributors'
-      }
-    ).addTo(map);
+    const tiles =
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
-    map.fitBounds(
-      [[7, 68], [37, 97]],
-      { padding: [15, 15] }
-    );
+    const tileOptions = {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">' +
+        'OpenStreetMap</a> contributors'
+    };
 
     const fortIcon = L.divIcon({
       className: "fort-marker",
       html: "🏰",
-      iconSize: [34, 34],
-      iconAnchor: [17, 17]
+      iconSize: [36, 36],
+      iconAnchor: [18, 18]
     });
+
+    // Zoomed-in map of this specific fort.
+
+    localMap = L.map("local-fort-map", {
+      scrollWheelZoom: false
+    }).setView(fortPosition, 16);
+
+    L.tileLayer(
+      tiles,
+      tileOptions
+    ).addTo(localMap);
 
     L.marker(fortPosition, {
       icon: fortIcon,
       title: fort.name + " Fort",
       alt: fort.name + " Fort"
     })
-      .addTo(map)
-      .bindPopup(fort.name + " Fort<br>" + fort.location);
+      .addTo(localMap)
+      .bindPopup(
+        "<b>" + fort.name + " Fort</b><br>" +
+        fort.location
+      );
+
+    document.getElementById(
+      "recenter-fort"
+    ).onclick = () => {
+
+      localMap.setView(
+        fortPosition,
+        16,
+        { animate: !motion.matches }
+      );
+
+    };
+
+    /* =========================
+       INDIA MAP
+    ========================= */
+
+    indiaMap = L.map("fort-map", {
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer(
+      tiles,
+      tileOptions
+    ).addTo(indiaMap);
+
+    indiaMap.fitBounds(
+      [[7, 68], [37, 97]],
+      { padding: [15, 15] }
+    );
+
+    L.marker(fortPosition, {
+      icon: fortIcon,
+      title: fort.name + " Fort",
+      alt: fort.name + " Fort"
+    })
+      .addTo(indiaMap)
+      .bindPopup(
+        "<b>" + fort.name + " Fort</b><br>" +
+        fort.location
+      );
 
     mapStatus.textContent =
-      fort.name + " is marked on the map.";
+      fort.name +
+      " is marked. Find your location to show both positions.";
+
+    // Keep maps sized correctly on phones.
 
     if ("ResizeObserver" in window) {
-      new ResizeObserver(() => map.invalidateSize())
-        .observe(document.getElementById("fort-map"));
+      const observer = new ResizeObserver(() => {
+        localMap.invalidateSize();
+        indiaMap.invalidateSize();
+      });
+
+      observer.observe(
+        document.getElementById("local-fort-map")
+      );
+
+      observer.observe(
+        document.getElementById("fort-map")
+      );
     }
+
   } else {
-    document.getElementById("fort-map").hidden = true;
+
+    document.getElementById(
+      "local-fort-map"
+    ).hidden = true;
+
+    document.getElementById(
+      "fort-map"
+    ).hidden = true;
+
+    document.getElementById(
+      "recenter-fort"
+    ).disabled = true;
 
     mapStatus.textContent =
-      "Map unavailable. Check your internet connection.";
+      "Maps could not load. Check your internet connection.";
   }
 
-  /* GPS distance */
+  /* =========================
+     DISTANCE CALCULATION
+  ========================= */
 
-  const gpsButton = document.getElementById("gps-button");
-  const gpsResult = document.getElementById("gps-result");
+  const gpsButton =
+    document.getElementById("gps-button");
 
-  function calculateDistance(lat1, lng1, lat2, lng2) {
+  const gpsResult =
+    document.getElementById("gps-result");
+
+  function calculateDistance(
+    lat1,
+    lng1,
+    lat2,
+    lng2
+  ) {
+
     const earthRadius = 6371;
-    const radians = degrees => degrees * Math.PI / 180;
+
+    const radians = degrees =>
+      degrees * Math.PI / 180;
 
     const dLat = radians(lat2 - lat1);
     const dLng = radians(lng2 - lng1);
@@ -270,7 +392,10 @@ if (document.querySelector(".trek-page")) {
       Math.cos(radians(lat2)) *
       Math.sin(dLng / 2) ** 2;
 
-    const safeA = Math.min(1, Math.max(0, a));
+    const safeA = Math.min(
+      1,
+      Math.max(0, a)
+    );
 
     return earthRadius * 2 * Math.atan2(
       Math.sqrt(safeA),
@@ -278,34 +403,53 @@ if (document.querySelector(".trek-page")) {
     );
   }
 
+  /* =========================
+     GPS LOCATION
+  ========================= */
+
   gpsButton.onclick = () => {
-    gpsResult.classList.remove("distance-ready");
+
+    gpsResult.classList.remove(
+      "distance-ready"
+    );
 
     if (!window.isSecureContext) {
       gpsResult.textContent =
-        "Open this website using HTTPS to enable location.";
+        "Use HTTPS to enable location.";
       return;
     }
 
     if (!navigator.geolocation) {
       gpsResult.textContent =
-        "Your browser does not support location services.";
+        "Location services are unavailable.";
       return;
     }
 
     gpsButton.disabled = true;
-    gpsButton.textContent = "Finding location…";
+
+    gpsButton.textContent =
+      "Finding location…";
 
     gpsResult.textContent =
-      "Allow location access when your browser asks.";
+      "Please allow location access.";
 
     navigator.geolocation.getCurrentPosition(
-      position => {
-        const userLat = position.coords.latitude;
-        const userLng = position.coords.longitude;
-        const accuracy = position.coords.accuracy;
 
-        const userPosition = [userLat, userLng];
+      position => {
+
+        const userLat =
+          position.coords.latitude;
+
+        const userLng =
+          position.coords.longitude;
+
+        const accuracy =
+          position.coords.accuracy;
+
+        const userPosition = [
+          userLat,
+          userLng
+        ];
 
         const distance = calculateDistance(
           userLat,
@@ -315,17 +459,33 @@ if (document.querySelector(".trek-page")) {
         );
 
         gpsResult.textContent =
-          "≈ " + distance.toFixed(1) + " km to " + fort.name;
+          "≈ " + distance.toFixed(1) +
+          " km to " + fort.name;
 
-        gpsResult.classList.add("distance-ready");
+        gpsResult.classList.add(
+          "distance-ready"
+        );
 
         gpsButton.disabled = false;
-        gpsButton.textContent = "📍 Update Location";
 
-        if (map && typeof L !== "undefined") {
-          if (userMarker) map.removeLayer(userMarker);
-          if (distanceLine) map.removeLayer(distanceLine);
-          if (accuracyCircle) map.removeLayer(accuracyCircle);
+        gpsButton.textContent =
+          "📍 Update Location";
+
+        /* Show your location on India map */
+
+        if (indiaMap) {
+
+          if (userMarker) {
+            indiaMap.removeLayer(userMarker);
+          }
+
+          if (accuracyCircle) {
+            indiaMap.removeLayer(accuracyCircle);
+          }
+
+          if (distanceLine) {
+            indiaMap.removeLayer(distanceLine);
+          }
 
           const youIcon = L.divIcon({
             className: "you-marker",
@@ -334,40 +494,53 @@ if (document.querySelector(".trek-page")) {
             iconAnchor: [10, 10]
           });
 
-          userMarker = L.marker(userPosition, {
-            icon: youIcon,
-            title: "Your location",
-            alt: "Your location"
-          })
-            .addTo(map)
+          userMarker = L.marker(
+            userPosition,
+            {
+              icon: youIcon,
+              title: "Your location",
+              alt: "Your location"
+            }
+          )
+            .addTo(indiaMap)
             .bindPopup("You are here");
 
-          accuracyCircle = L.circle(userPosition, {
-            radius: accuracy,
-            color: "#287aff",
-            fillColor: "#287aff",
-            fillOpacity: 0.1,
-            weight: 1
-          }).addTo(map);
+          accuracyCircle = L.circle(
+            userPosition,
+            {
+              radius: accuracy,
+              color: "#287aff",
+              fillColor: "#287aff",
+              fillOpacity: 0.1,
+              weight: 1
+            }
+          ).addTo(indiaMap);
 
           distanceLine = L.polyline(
-            [userPosition, fortPosition],
+            [
+              userPosition,
+              fortPosition
+            ],
             {
               color: "#b84a00",
               weight: 3,
               dashArray: "8, 10"
             }
-          ).addTo(map);
+          ).addTo(indiaMap);
 
           distanceLine.bindTooltip(
             "≈ " + distance.toFixed(1) + " km"
           );
 
-          map.fitBounds(
-            L.latLngBounds([userPosition, fortPosition]),
+          indiaMap.fitBounds(
+            L.latLngBounds([
+              userPosition,
+              fortPosition
+            ]),
             {
               padding: [45, 45],
-              maxZoom: 15
+              maxZoom: 15,
+              animate: !motion.matches
             }
           );
 
@@ -376,9 +549,11 @@ if (document.querySelector(".trek-page")) {
             " • ≈ " + distance.toFixed(1) +
             " km straight-line distance.";
         }
+
       },
 
       error => {
+
         if (error.code === 1) {
           gpsResult.textContent =
             "Location permission was denied. Check your browser settings.";
@@ -387,14 +562,16 @@ if (document.querySelector(".trek-page")) {
             "Location unavailable. Check your device's location settings.";
         } else if (error.code === 3) {
           gpsResult.textContent =
-            "Location request timed out. Please try again.";
+            "Location request timed out. Try again.";
         } else {
           gpsResult.textContent =
             "Could not determine your location.";
         }
 
         gpsButton.disabled = false;
-        gpsButton.textContent = "📍 Try Again";
+
+        gpsButton.textContent =
+          "📍 Try Again";
       },
 
       {
@@ -402,16 +579,22 @@ if (document.querySelector(".trek-page")) {
         timeout: 15000,
         maximumAge: 30000
       }
+
     );
   };
+
 }
 
-/* VIDEO INTRO */
+/* =========================
+   VIDEO INTRO
+========================= */
 
 const intro = document.getElementById("intro");
 
 if (intro) {
+
   const video = document.getElementById("v");
+
   const sound = document.getElementById("sound");
 
   function closeIntro() {
@@ -420,6 +603,7 @@ if (intro) {
   }
 
   sound.onclick = async () => {
+
     video.muted = false;
     video.currentTime = 0;
 
@@ -427,26 +611,38 @@ if (intro) {
       await video.play();
       sound.style.display = "none";
     } catch {
-      sound.setAttribute("aria-label", "Try playing sound");
+      sound.setAttribute(
+        "aria-label",
+        "Try playing sound"
+      );
     }
+
   };
 
-  document.getElementById("skip").onclick = closeIntro;
+  document.getElementById("skip").onclick =
+    closeIntro;
 
   video.onended = closeIntro;
   video.onerror = closeIntro;
 
   if (video.error) closeIntro();
+
 }
 
-/* WAVING GRASS */
+/* =========================
+   WAVING GRASS
+========================= */
 
-const canvas = document.getElementById("grass-bg");
+const canvas = document.getElementById(
+  "grass-bg"
+);
 
 if (canvas) {
+
   const ctx = canvas.getContext("2d");
 
   if (ctx) {
+
     let blades = [];
     let width = 0;
     let height = 0;
@@ -454,17 +650,26 @@ if (canvas) {
     let frame = null;
 
     function resizeGrass() {
+
       width = innerWidth;
       height = innerHeight;
 
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(
+        devicePixelRatio || 1,
+        2
+      );
 
       canvas.width = width * dpr;
       canvas.height = height * dpr;
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(
+        dpr, 0, 0, dpr, 0, 0
+      );
 
-      sky = ctx.createLinearGradient(0, 0, 0, height);
+      sky = ctx.createLinearGradient(
+        0, 0, 0, height
+      );
+
       sky.addColorStop(0, "#e1efc6");
       sky.addColorStop(1, "#8bbb58");
 
@@ -481,23 +686,34 @@ if (canvas) {
           x: Math.random() * width,
           y: Math.random() * height,
           h: 12 + Math.random() * 30,
-          color: colors[Math.floor(Math.random() * 4)]
+          color:
+            colors[Math.floor(Math.random() * 4)]
         })
       );
+
     }
 
     function drawGrass(time) {
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, width, height);
 
-      const t = motion.matches ? 0 : time * 0.002;
+      ctx.fillStyle = sky;
+
+      ctx.fillRect(
+        0, 0, width, height
+      );
+
+      const t = motion.matches
+        ? 0
+        : time * 0.002;
 
       for (const b of blades) {
+
         const sway =
-          Math.sin(t + b.x * 0.018 + b.y * 0.01)
-          * b.h * 0.3;
+          Math.sin(
+            t + b.x * 0.018 + b.y * 0.01
+          ) * b.h * 0.3;
 
         ctx.fillStyle = b.color;
+
         ctx.beginPath();
 
         ctx.moveTo(b.x - 2, b.y);
@@ -517,19 +733,23 @@ if (canvas) {
         );
 
         ctx.fill();
+
       }
 
       frame = motion.matches
         ? null
         : requestAnimationFrame(drawGrass);
+
     }
 
     function refreshGrass() {
+
       if (frame !== null) {
         cancelAnimationFrame(frame);
       }
 
       frame = requestAnimationFrame(drawGrass);
+
     }
 
     resizeGrass();
@@ -540,6 +760,11 @@ if (canvas) {
       refreshGrass();
     });
 
-    motion.addEventListener("change", refreshGrass);
+    motion.addEventListener(
+      "change",
+      refreshGrass
+    );
+
   }
+
 }

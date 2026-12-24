@@ -8,26 +8,53 @@
   <link rel="stylesheet" href="style.css">
 
   <link rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-        crossorigin="">
-
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
     crossorigin="">
-  </script>
+
+  <style>
+    #local-fort-map {
+      width: 100%;
+      height: clamp(320px, 45vw, 480px);
+      border-radius: 16px;
+      background: #e3e7dd;
+      z-index: 1;
+    }
+
+    .map-card {
+      margin-bottom: 22px;
+    }
+
+    .map-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .map-actions button {
+      border: 1px solid #b77a32;
+      border-radius: 24px;
+      padding: 9px 16px;
+      background: #fff8eb;
+      color: #783400;
+      font-weight: 600;
+    }
+  </style>
 </head>
 
 <body class="trek-page">
 
   <nav class="trek-nav">
-    <a href="index.html" class="back-button">← Back to Forts</a>
+    <a href="index.html" class="back-button">
+      ← Back to Forts
+    </a>
     <span>MARATHA HERITAGE</span>
   </nav>
 
   <main>
 
+    <!-- Animated mountain scene -->
     <section class="trek-hero">
       <div class="guide-title">
         <div class="eyebrow">FORT TREK GUIDE</div>
@@ -35,7 +62,8 @@
         <p id="guide-location">📍 Junnar, Pune</p>
       </div>
 
-      <svg class="mountain-scene" viewBox="0 0 720 380"
+      <svg class="mountain-scene"
+           viewBox="0 0 720 380"
            role="img"
            aria-label="Illustrated hiker climbing toward a fort">
 
@@ -72,12 +100,10 @@
               fill="none" stroke="#c9a16c"
               stroke-width="12" stroke-linecap="round"/>
 
-        <!-- Fort silhouette -->
         <path d="M610 111V77H622V65H634V77H649V65H661
                  V77H676V65H688V77H705V105Z"
               fill="#49372b"/>
 
-        <!-- Climbing animation -->
         <g class="climber">
           <g class="hiker-body">
 
@@ -96,7 +122,6 @@
               <path d="M5 -31L13 -20 21 -23"
                     fill="none" stroke="#edb388"
                     stroke-width="5" stroke-linecap="round"/>
-
               <path d="M21 -24L24 -1"
                     stroke="#e5d4b0" stroke-width="2.5"/>
             </g>
@@ -114,7 +139,9 @@
             </g>
           </g>
 
-          <animateMotion dur="12s" repeatCount="indefinite"
+          <animateMotion
+            dur="12s"
+            repeatCount="indefinite"
             path="M35 331Q140 294 240 253
                   Q355 208 470 159Q560 119 630 106"/>
         </g>
@@ -123,9 +150,37 @@
 
     <section class="guide-content">
 
+      <!-- NEW: Individual fort map -->
+      <section class="map-card">
+        <div class="eyebrow">FORT EXPLORER</div>
+
+        <h3 id="local-map-title">Shivneri Fort Map</h3>
+
+        <div class="map-legend">
+          <span>🏰 Fort location</span>
+          <span>🔍 Zoom and explore</span>
+        </div>
+
+        <div id="local-fort-map"
+             role="region"
+             aria-label="Detailed map of the selected fort">
+        </div>
+
+        <div class="map-actions">
+          <button id="recenter-fort">
+            🏰 Center on Fort
+          </button>
+        </div>
+
+        <small>
+          Explore the surrounding area using the map controls.
+          Map details depend on available OpenStreetMap data.
+        </small>
+      </section>
+
       <!-- GPS distance -->
       <article class="gps-card">
-        <div class="gps-icon" aria-hidden="true">📍</div>
+        <div class="gps-icon">📍</div>
 
         <div>
           <h3>Distance from You</h3>
@@ -146,25 +201,27 @@
 
       <!-- India map -->
       <section class="map-card">
-        <div class="eyebrow">INTERACTIVE MAP</div>
+        <div class="eyebrow">LOCATION MAP</div>
+
         <h3>India Fort Map</h3>
 
         <div class="map-legend">
           <span>🔵 You</span>
-          <span>📍 Fort</span>
+          <span>🏰 Fort</span>
         </div>
 
-        <div id="fort-map" role="region"
-             aria-label="Map showing the fort and your location">
+        <div id="fort-map"
+             role="region"
+             aria-label="India map showing your location and the fort">
         </div>
 
         <p id="map-status" role="status">
-          Use Find My Location to see your position.
+          Select Find My Location to show your position.
         </p>
 
         <small>
-          Map tiles are provided by OpenStreetMap.
-          The map provider can see the area being viewed.
+          Maps use OpenStreetMap. The map provider can see
+          the areas requested when you view the maps.
         </small>
       </section>
 
@@ -174,6 +231,12 @@
 
     </section>
   </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="">
+  </script>
 
   <script src="script.js"></script>
 </body>
