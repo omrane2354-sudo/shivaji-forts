@@ -1,4 +1,4 @@
-// Fort cards
+// Fort information
 
 const forts = [
   {
@@ -33,14 +33,116 @@ const forts = [
   }
 ];
 
-document.getElementById("forts").innerHTML =
-  forts.map(f => `
-    <div class="card">
-      <h2>${f.name}</h2>
-      <p><b>District:</b> ${f.district}</p>
-      <p>${f.info}</p>
-    </div>
-  `).join("");
+// Circular rotating fort options
+
+const orbit = document.getElementById("orbit");
+const options = document.getElementById("fort-options");
+const toggle = document.getElementById("rotation-toggle");
+
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+
+let rotating = !motion.matches;
+let angle = -Math.PI / 2;
+let selected = 0;
+let lastTime = null;
+
+const buttons = forts.map((fort, index) => {
+  const button = document.createElement("button");
+
+  button.className = "fort-option";
+  button.textContent = fort.name;
+
+  button.onclick = () => {
+    selectFort(index);
+    rotating = false;
+    updateToggle();
+  };
+
+  options.appendChild(button);
+
+  return button;
+});
+
+function selectFort(index) {
+  selected = index;
+
+  const fort = forts[index];
+
+  document.getElementById("fort-name").textContent =
+    fort.name;
+
+  document.getElementById("fort-district").textContent =
+    "District: " + fort.district;
+
+  document.getElementById("fort-info").textContent =
+    fort.info;
+
+  buttons.forEach((button, i) => {
+    button.classList.toggle("active", i === index);
+    button.setAttribute("aria-pressed", String(i === index));
+  });
+}
+
+function updateToggle() {
+  toggle.textContent = rotating
+    ? "Pause rotation"
+    : "Start rotation";
+}
+
+toggle.onclick = () => {
+  rotating = !rotating;
+  updateToggle();
+};
+
+function positionForts() {
+  const width = orbit.clientWidth;
+  const height = orbit.clientHeight;
+
+  const buttonWidth = buttons[0].offsetWidth;
+  const buttonHeight = Math.max(
+    ...buttons.map(button => button.offsetHeight)
+  );
+
+  const radiusX = (width - buttonWidth) / 2 - 5;
+  const radiusY = (height - buttonHeight) / 2 - 8;
+
+  buttons.forEach((button, i) => {
+    const a = angle + i * Math.PI * 2 / forts.length;
+
+    const x = width / 2 + Math.cos(a) * radiusX;
+    const y = height / 2 + Math.sin(a) * radiusY;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+  });
+}
+
+function rotateForts(time) {
+  const delta = lastTime === null
+    ? 0
+    : Math.min(time - lastTime, 50);
+
+  lastTime = time;
+
+  if (rotating) {
+    angle += delta * 0.00018;
+  }
+
+  positionForts();
+
+  requestAnimationFrame(rotateForts);
+}
+
+motion.addEventListener("change", () => {
+  if (motion.matches) {
+    rotating = false;
+    updateToggle();
+  }
+});
+
+selectFort(0);
+updateToggle();
+requestAnimationFrame(rotateForts);
 
 // Video intro
 
@@ -59,7 +161,7 @@ sound.onclick = async () => {
 
   try {
     await video.play();
-    sound.style.display = "none";
+    sound.hidden = true;
   } catch {
     sound.setAttribute("aria-label", "Try playing sound");
   }
@@ -70,18 +172,18 @@ document.getElementById("skip").onclick = closeIntro;
 video.onended = closeIntro;
 video.onerror = closeIntro;
 
+if (video.error) {
+  closeIntro();
+}
+
 // Waving grass
 
 const canvas = document.getElementById("grass-bg");
 const ctx = canvas.getContext("2d");
 
-const motion = matchMedia(
-  "(prefers-reduced-motion: reduce)"
-);
-
 let blades = [];
-let width;
-let height;
+let width = 0;
+let height = 0;
 let sky;
 
 function resizeGrass() {
@@ -129,7 +231,6 @@ function drawGrass(time) {
       * b.h * 0.3;
 
     ctx.fillStyle = b.color;
-
     ctx.beginPath();
     ctx.moveTo(b.x - 2, b.y);
 

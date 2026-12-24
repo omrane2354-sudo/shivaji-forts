@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Forts of Shivaji Maharaj</title>
+  <title>Forts of Chhatrapati Shivaji Maharaj</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <canvas id="grass-bg" aria-hidden="true"></canvas>
 
   <div id="intro">
@@ -21,36 +22,44 @@
   </div>
 
   <header>
-    <svg class="bhagwa-flag"
-         viewBox="0 0 200 130"
-         role="img"
-         aria-label="Waving Bhagwa saffron flag">
-
+    <svg class="bhagwa-flag" viewBox="0 0 200 130"
+         role="img" aria-label="Waving saffron flag">
       <defs>
         <linearGradient id="saffron">
           <stop offset="0%" stop-color="#ff8c00"/>
-          <stop offset="35%" stop-color="#ffb347"/>
-          <stop offset="70%" stop-color="#ff8000"/>
+          <stop offset="50%" stop-color="#ffb347"/>
           <stop offset="100%" stop-color="#e65100"/>
         </linearGradient>
       </defs>
 
-      <path d="M18 12 V123"
-            stroke="#ffd180"
-            stroke-width="6"
-            stroke-linecap="round"/>
-
+      <path d="M18 12 V123" stroke="#ffd180"
+            stroke-width="6" stroke-linecap="round"/>
       <circle cx="18" cy="8" r="6" fill="#ffd180"/>
 
-      <path class="flag-cloth"
-            fill="url(#saffron)"
+      <path class="flag-cloth" fill="url(#saffron)"
             d="M22 20 Q95 5 185 45 Q95 65 22 82 Z"/>
     </svg>
 
     <h1>Forts of Chhatrapati Shivaji Maharaj</h1>
   </header>
 
-  <main id="forts"></main>
+  <main>
+    <h2 class="section-title">Explore the Forts</h2>
+
+    <div class="orbit" id="orbit">
+      <div class="center-card" aria-live="polite">
+        <h2 id="fort-name">Shivneri</h2>
+        <p id="fort-district">District: Pune</p>
+        <p id="fort-info">
+          Birthplace of Shivaji Maharaj (1630).
+        </p>
+      </div>
+
+      <div id="fort-options"></div>
+    </div>
+
+    <button id="rotation-toggle">Pause rotation</button>
+  </main>
 
   <script src="script.js"></script>
 </body>

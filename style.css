@@ -10,7 +10,12 @@ body {
   background: #c8e6ad;
 }
 
-/* Moving grass background */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Grass background */
 
 #grass-bg {
   position: fixed;
@@ -29,20 +34,19 @@ header {
   background: linear-gradient(135deg, #b84a00, #8b3000);
   color: white;
   text-align: center;
-  padding: 25px 20px 45px;
+  padding: 25px 20px 40px;
 }
 
 header h1 {
-  font-size: clamp(28px, 5vw, 48px);
   margin: 0;
+  font-size: clamp(28px, 5vw, 48px);
 }
 
-/* Waving Bhagwa flag */
+/* Waving saffron flag */
 
 .bhagwa-flag {
   display: block;
   width: clamp(120px, 18vw, 200px);
-  height: auto;
   margin: 0 auto 15px;
   filter: drop-shadow(0 4px 5px #0005);
 }
@@ -55,40 +59,105 @@ header h1 {
   0%, 100% {
     d: path("M22 20 Q95 5 185 45 Q95 65 22 82 Z");
   }
-
   50% {
     d: path("M22 20 Q95 40 185 29 Q95 85 22 82 Z");
   }
 }
 
-/* Fort cards */
+/* Circular fort options */
 
 main {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit, minmax(min(100%, 220px), 1fr)
-  );
-  gap: 20px;
-  padding: 25px;
+  text-align: center;
+  padding: 20px 10px 35px;
 }
 
-.card {
-  background: rgba(255, 255, 255, 0.95);
-  border-left: 5px solid #b84a00;
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 3px 10px #00000020;
-  transition: transform 0.2s ease;
+.section-title {
+  color: #633000;
+  margin: 8px 0;
+  font-size: clamp(24px, 4vw, 36px);
 }
 
-.card:hover {
-  transform: translateY(-4px);
+.orbit {
+  position: relative;
+  width: min(100%, 850px);
+  height: clamp(380px, 65vw, 560px);
+  margin: 10px auto;
 }
 
-.card h2 {
+.orbit::before {
+  content: "";
+  position: absolute;
+  inset: 11% 12%;
+  border: 2px dashed #6d8c4180;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.center-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 37%;
+  padding: clamp(10px, 2vw, 24px);
+  background: #fffaf0;
+  border: 3px solid #b84a00;
+  border-radius: 20px;
+  box-shadow: 0 5px 18px #0003;
+  z-index: 2;
+  overflow-wrap: anywhere;
+}
+
+.center-card h2 {
   color: #8c3900;
+  font-size: clamp(18px, 3vw, 34px);
+  margin: 0 0 8px;
+}
+
+.center-card p {
+  font-size: clamp(12px, 1.7vw, 18px);
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+
+#fort-district {
+  font-weight: bold;
+}
+
+.fort-option {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(76px, 21%, 170px);
+  min-height: 52px;
+  padding: 12px 5px;
+  border: 2px solid #b84a00;
+  border-radius: 14px;
+  background: #fffaf0;
+  color: #813600;
+  font-weight: bold;
+  font-size: clamp(12px, 2vw, 21px);
+  box-shadow: 0 3px 10px #0003;
+  z-index: 3;
+}
+
+.fort-option.active {
+  background: #b84a00;
+  color: white;
+}
+
+.fort-option:hover,
+.fort-option:focus-visible {
+  outline: 3px solid #ffb347;
+}
+
+#rotation-toggle {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 22px;
+  background: #8b3000;
+  color: white;
 }
 
 /* Video intro */
@@ -109,31 +178,22 @@ main {
 #intro button {
   position: absolute;
   right: 20px;
+  border: none;
   background: #ff9933;
   color: #222;
-  border: none;
-  cursor: pointer;
 }
-
-/* Skip button */
 
 #skip {
   top: 20px;
   padding: 12px 24px;
   border-radius: 25px;
-  font-size: 16px;
 }
-
-/* Rotating sound icon */
 
 #sound {
   bottom: 30px;
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 15px #ff993388;
 }
 
 .sound-icon {
@@ -148,15 +208,9 @@ main {
   }
 }
 
-/* Reduced motion */
-
 @media (prefers-reduced-motion: reduce) {
   .sound-icon,
   .flag-cloth {
     animation: none;
-  }
-
-  .card {
-    transition: none;
   }
 }
