@@ -1,62 +1,75 @@
-// Fort information
+// Fort information and icons
 
 const forts = [
   {
     name: "Shivneri",
     district: "Pune",
+    icon: "icon-fort",
     info: "Birthplace of Shivaji Maharaj (1630)."
   },
   {
     name: "Raigad",
     district: "Raigad",
+    icon: "icon-crown",
     info: "Capital of Swarajya and site of the 1674 coronation."
   },
   {
     name: "Rajgad",
     district: "Pune",
+    icon: "icon-mountain",
     info: "Capital of Swarajya before Raigad."
   },
   {
     name: "Sinhagad",
     district: "Pune",
+    icon: "icon-peak",
     info: "Tanaji Malusare died retaking it in 1670."
   },
   {
     name: "Pratapgad",
     district: "Satara",
+    icon: "icon-flag",
     info: "Site of the 1659 battle with Afzal Khan."
   },
   {
     name: "Sindhudurg",
     district: "Sindhudurg",
+    icon: "icon-sea",
     info: "Sea fort off Malvan, begun in 1664."
   }
 ];
-
-// Continuous circular rotation
-
-const orbit = document.getElementById("orbit");
-const options = document.getElementById("fort-options");
 
 const motion = matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
+// Circular fort explorer
+
+const orbit = document.getElementById("orbit");
+const ring = document.querySelector(".orbit-ring");
+const options = document.getElementById("fort-options");
+
 let angle = -Math.PI / 2;
 let lastTime = null;
+let center = 0;
+let radius = 0;
 
-// Higher value means faster rotation
+// Rotation speed
 const rotationSpeed = 0.00018;
 
 const buttons = forts.map((fort, index) => {
   const button = document.createElement("button");
 
   button.className = "fort-option";
-  button.textContent = fort.name;
 
-  button.onclick = () => {
-    selectFort(index);
-  };
+  button.innerHTML = `
+    <svg class="line-icon" aria-hidden="true">
+      <use href="#${fort.icon}"/>
+    </svg>
+    <span>${fort.name}</span>
+  `;
+
+  button.onclick = () => selectFort(index);
 
   options.appendChild(button);
 
@@ -70,13 +83,17 @@ function selectFort(index) {
     fort.name;
 
   document.getElementById("fort-district").textContent =
-    "District: " + fort.district;
+    fort.district;
 
   document.getElementById("fort-info").textContent =
     fort.info;
 
+  document.getElementById("selected-icon")
+    .setAttribute("href", "#" + fort.icon);
+
   buttons.forEach((button, i) => {
     button.classList.toggle("active", i === index);
+
     button.setAttribute(
       "aria-pressed",
       String(i === index)
@@ -84,31 +101,34 @@ function selectFort(index) {
   });
 }
 
-function positionForts() {
-  const width = orbit.clientWidth;
-  const height = orbit.clientHeight;
+function resizeOrbit() {
+  center = orbit.clientWidth / 2;
 
-  const buttonWidth = buttons[0].offsetWidth;
-
-  const buttonHeight = Math.max(
-    ...buttons.map(button => button.offsetHeight)
+  const buttonSize = Math.max(
+    buttons[0].offsetWidth,
+    buttons[0].offsetHeight
   );
 
-  const radiusX = (width - buttonWidth) / 2 - 5;
-  const radiusY = (height - buttonHeight) / 2 - 8;
+  radius = Math.max(0, center - buttonSize / 2 - 4);
 
+  ring.style.width = radius * 2 + "px";
+  ring.style.height = radius * 2 + "px";
+  ring.style.left = center - radius + "px";
+  ring.style.top = center - radius + "px";
+
+  positionForts();
+}
+
+function positionForts() {
   buttons.forEach((button, i) => {
     const a =
       angle + i * Math.PI * 2 / forts.length;
 
-    const x =
-      width / 2 + Math.cos(a) * radiusX;
+    button.style.left =
+      center + Math.cos(a) * radius + "px";
 
-    const y =
-      height / 2 + Math.sin(a) * radiusY;
-
-    button.style.left = x + "px";
-    button.style.top = y + "px";
+    button.style.top =
+      center + Math.sin(a) * radius + "px";
   });
 }
 
@@ -129,6 +149,10 @@ function rotateForts(time) {
 }
 
 selectFort(0);
+resizeOrbit();
+
+addEventListener("resize", resizeOrbit);
+
 requestAnimationFrame(rotateForts);
 
 // Video intro
@@ -166,7 +190,7 @@ if (video.error) {
   closeIntro();
 }
 
-// Waving grass background
+// Animated grass background
 
 const canvas = document.getElementById("grass-bg");
 const ctx = canvas.getContext("2d");
@@ -202,7 +226,7 @@ function resizeGrass() {
   ];
 
   blades = Array.from(
-    { length: Math.floor(width * 3) },
+    { length: Math.floor(width * 2) },
     () => ({
       x: Math.random() * width,
       y: Math.random() * height,

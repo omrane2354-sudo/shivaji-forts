@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29170d">
   <title>Forts of Chhatrapati Shivaji Maharaj</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -10,46 +11,132 @@
 
   <canvas id="grass-bg" aria-hidden="true"></canvas>
 
+  <!-- Video intro -->
   <div id="intro">
     <video id="v" src="shivaji.mp4"
            autoplay muted playsinline></video>
 
     <button id="sound" aria-label="Turn sound on">
-      <span class="sound-icon">🔊</span>
+      <svg class="sound-icon" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2"
+           aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>
+      </svg>
     </button>
 
-    <button id="skip">Skip</button>
+    <button id="skip">Skip intro →</button>
   </div>
 
-  <header>
-    <svg class="bhagwa-flag" viewBox="0 0 200 130"
-         role="img" aria-label="Waving saffron flag">
-      <defs>
-        <linearGradient id="saffron">
-          <stop offset="0%" stop-color="#ff8c00"/>
-          <stop offset="50%" stop-color="#ffb347"/>
-          <stop offset="100%" stop-color="#e65100"/>
-        </linearGradient>
-      </defs>
+  <!-- Reusable icons -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg"
+       aria-hidden="true">
 
-      <path d="M18 12 V123" stroke="#ffd180"
-            stroke-width="6" stroke-linecap="round"/>
-      <circle cx="18" cy="8" r="6" fill="#ffd180"/>
+    <symbol id="icon-fort" viewBox="0 0 24 24">
+      <path d="M3 21V5h3v3h3V5h3v6h3V5h3v3h3V5h1v16z"/>
+      <path d="M9 21v-5a3 3 0 0 1 6 0v5"/>
+    </symbol>
 
-      <path class="flag-cloth" fill="url(#saffron)"
-            d="M22 20 Q95 5 185 45 Q95 65 22 82 Z"/>
-    </svg>
+    <symbol id="icon-crown" viewBox="0 0 24 24">
+      <path d="m3 7 5 5 4-8 4 8 5-5-2 12H5z"/>
+      <path d="M5 22h14"/>
+    </symbol>
 
-    <h1>Forts of Chhatrapati Shivaji Maharaj</h1>
+    <symbol id="icon-mountain" viewBox="0 0 24 24">
+      <path d="m2 20 8-15 6 10 3-5 4 10z"/>
+      <path d="m7 11 3 2 3-2"/>
+    </symbol>
+
+    <symbol id="icon-peak" viewBox="0 0 24 24">
+      <path d="m2 20 10-17 10 17z"/>
+      <path d="m8 10 4 3 4-3"/>
+    </symbol>
+
+    <symbol id="icon-flag" viewBox="0 0 24 24">
+      <path d="M5 22V3M5 4c5-5 9 5 15 0v10c-6 5-10-5-15 0"/>
+    </symbol>
+
+    <symbol id="icon-sea" viewBox="0 0 24 24">
+      <path d="M5 13V5h3v3h3V5h3v3h3V5h3v8"/>
+      <path d="M2 16q3-3 6 0t6 0 6 0 3 0"/>
+      <path d="M2 21q3-3 6 0t6 0 6 0 3 0"/>
+    </symbol>
+  </svg>
+
+  <!-- Modern header -->
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        <span class="gold-dot"></span>
+        MARATHA HERITAGE
+        <span class="gold-dot"></span>
+      </div>
+
+      <svg class="bhagwa-flag" viewBox="0 0 200 130"
+           role="img" aria-label="Waving saffron flag">
+        <defs>
+          <linearGradient id="saffron">
+            <stop offset="0%" stop-color="#e85b00"/>
+            <stop offset="45%" stop-color="#ffb347"/>
+            <stop offset="70%" stop-color="#ff8500"/>
+            <stop offset="100%" stop-color="#e85b00"/>
+          </linearGradient>
+
+          <linearGradient id="pole">
+            <stop offset="0%" stop-color="#b77a21"/>
+            <stop offset="50%" stop-color="#ffe0a0"/>
+            <stop offset="100%" stop-color="#b77a21"/>
+          </linearGradient>
+        </defs>
+
+        <path d="M18 12V123" stroke="url(#pole)"
+              stroke-width="6" stroke-linecap="round"/>
+        <circle cx="18" cy="8" r="6" fill="#ffd180"/>
+
+        <path class="flag-cloth" fill="url(#saffron)"
+              d="M22 20 Q95 5 185 45 Q95 65 22 82 Z"/>
+      </svg>
+
+      <h1>
+        Forts of
+        <span>Chhatrapati Shivaji Maharaj</span>
+      </h1>
+
+      <p class="hero-description">
+        Explore the historic forts of Swarajya.
+      </p>
+
+      <div class="hero-badge">
+        <svg class="line-icon" aria-hidden="true">
+          <use href="#icon-fort"/>
+        </svg>
+        6 Historic Forts
+      </div>
+    </div>
   </header>
 
+  <!-- Circular fort explorer -->
   <main>
-    <h2 class="section-title">Explore the Forts</h2>
+    <div class="section-heading">
+      <p class="section-label">FORT COLLECTION</p>
+      <h2>Explore the Forts</h2>
+      <p>Select an icon to discover its history.</p>
+    </div>
 
     <div class="orbit" id="orbit">
+
+      <div class="orbit-ring" aria-hidden="true"></div>
+
       <div class="center-card" aria-live="polite">
-        <h2 id="fort-name">Shivneri</h2>
-        <p id="fort-district">District: Pune</p>
+        <div class="center-icon">
+          <svg class="line-icon" aria-hidden="true">
+            <use id="selected-icon" href="#icon-fort"/>
+          </svg>
+        </div>
+
+        <h3 id="fort-name">Shivneri</h3>
+        <p id="fort-district">Pune</p>
         <p id="fort-info">
           Birthplace of Shivaji Maharaj (1630).
         </p>

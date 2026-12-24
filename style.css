@@ -5,8 +5,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: #222;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #272015;
   background: #c8e6ad;
 }
 
@@ -15,7 +15,24 @@ button {
   cursor: pointer;
 }
 
-/* Moving grass */
+.icon-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.line-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Animated grass */
 
 #grass-bg {
   position: fixed;
@@ -26,29 +43,77 @@ button {
   z-index: 0;
 }
 
-/* Header */
+/* Modern hero header */
 
-header {
+.hero {
   position: relative;
-  z-index: 1;
-  background: linear-gradient(135deg, #b84a00, #8b3000);
-  color: white;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 5%,
+      #e998394d,
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      #21130c,
+      #573017 55%,
+      #24140c
+    );
+  color: #fff7e8;
   text-align: center;
-  padding: 25px 20px 40px;
+  padding: 32px 18px 38px;
+  border-bottom: 3px solid #eaa448;
 }
 
-header h1 {
-  margin: 0;
-  font-size: clamp(28px, 5vw, 48px);
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    #ffd18a28 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  pointer-events: none;
 }
 
-/* Waving saffron flag */
+.hero-content {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.eyebrow,
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffd18a;
+  border: 1px solid #ffd18a55;
+  background: #ffffff0c;
+  border-radius: 30px;
+  padding: 8px 15px;
+}
+
+.gold-dot {
+  width: 5px;
+  height: 5px;
+  background: #ffb64d;
+  border-radius: 50%;
+}
 
 .bhagwa-flag {
   display: block;
-  width: clamp(120px, 18vw, 200px);
-  margin: 0 auto 15px;
-  filter: drop-shadow(0 4px 5px #0005);
+  width: clamp(105px, 15vw, 160px);
+  margin: 14px auto 8px;
+  filter: drop-shadow(0 5px 12px #ff9c0040);
 }
 
 .flag-cloth {
@@ -65,97 +130,177 @@ header h1 {
   }
 }
 
-/* Circular fort layout */
+.hero h1 {
+  margin: 8px 0;
+  font-size: clamp(30px, 5vw, 62px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  font-weight: 750;
+}
+
+.hero h1 span {
+  display: block;
+  color: #ffc478;
+}
+
+.hero-description {
+  color: #f0d8bb;
+  font-size: clamp(15px, 2vw, 19px);
+  margin: 15px 0;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff12;
+  border: 1px solid #ffd18a44;
+  border-radius: 30px;
+  padding: 8px 16px;
+  color: #ffdc9d;
+  font-size: 14px;
+}
+
+.hero-badge .line-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Explorer */
 
 main {
   position: relative;
   z-index: 1;
+  padding: 28px 10px 45px;
   text-align: center;
-  padding: 20px 10px 35px;
 }
 
-.section-title {
-  color: #633000;
-  margin: 8px 0;
-  font-size: clamp(24px, 4vw, 36px);
+.section-label {
+  margin: 0;
+  color: #654013;
 }
+
+.section-heading h2 {
+  margin: 7px 0;
+  font-size: clamp(26px, 4vw, 40px);
+  color: #30200e;
+}
+
+.section-heading > p:last-child {
+  margin: 8px 0;
+  color: #354322;
+}
+
+/* Circular orbit */
 
 .orbit {
   position: relative;
-  width: min(100%, 850px);
-  height: clamp(380px, 65vw, 560px);
-  margin: 10px auto;
+  width: min(100%, 650px);
+  aspect-ratio: 1;
+  margin: 14px auto 0;
 }
 
-.orbit::before {
-  content: "";
+.orbit-ring {
   position: absolute;
-  inset: 8% 10%;
-  border: 2px dashed #6d8c4180;
+  border: 2px dashed #8a5b26a0;
   border-radius: 50%;
   pointer-events: none;
 }
 
-/* Center information card */
+/* Center information */
 
 .center-card {
   position: absolute;
-  top: 50%;
   left: 50%;
+  top: 50%;
   transform: translate(-50%, -50%);
-  width: 37%;
+  width: 39%;
   padding: clamp(10px, 2vw, 24px);
-  background: #fffaf0;
-  border: 3px solid #b84a00;
-  border-radius: 20px;
-  box-shadow: 0 5px 18px #0003;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fffdf6, #ffe9c9);
+  border: 1px solid #c88e3d;
+  box-shadow: 0 8px 24px #49300e35;
   z-index: 2;
-  overflow-wrap: anywhere;
 }
 
-.center-card h2 {
-  color: #8c3900;
-  font-size: clamp(18px, 3vw, 34px);
-  margin: 0 0 8px;
+.center-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 7vw, 58px);
+  height: clamp(34px, 7vw, 58px);
+  margin: 0 auto 9px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #cf6512, #873500);
+  color: #fff5e1;
 }
 
-.center-card p {
-  font-size: clamp(12px, 1.7vw, 18px);
-  line-height: 1.4;
-  margin: 8px 0 0;
+.center-icon .line-icon {
+  width: 58%;
+  height: 58%;
+}
+
+.center-card h3 {
+  margin: 0;
+  font-size: clamp(17px, 3.5vw, 30px);
+  color: #783400;
 }
 
 #fort-district {
-  font-weight: bold;
+  color: #96500e;
+  font-weight: 700;
 }
 
-/* Rotating fort buttons */
+#fort-info {
+  font-size: clamp(12px, 1.8vw, 16px);
+  line-height: 1.4;
+}
+
+.center-card p {
+  margin: 7px 0 0;
+}
+
+/* Modern rotating icon buttons */
 
 .fort-option {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: clamp(76px, 21%, 170px);
-  min-height: 52px;
-  padding: 12px 5px;
-  border: 2px solid #b84a00;
-  border-radius: 14px;
-  background: #fffaf0;
-  color: #813600;
-  font-weight: bold;
-  font-size: clamp(12px, 2vw, 21px);
-  box-shadow: 0 3px 10px #0003;
+  width: clamp(72px, 22%, 142px);
+  min-height: clamp(58px, 13vw, 90px);
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(145deg, #fffdf4, #ffdfac);
+  color: #813900;
+  border: 1px solid #bd8031;
+  border-radius: 18px;
+  box-shadow: 0 5px 14px #39250c35;
+  font-weight: 700;
+  font-size: clamp(11px, 2.3vw, 18px);
   z-index: 3;
   white-space: nowrap;
 }
 
-.fort-option.active {
-  background: #b84a00;
-  color: white;
+.fort-option .line-icon {
+  width: clamp(22px, 4vw, 34px);
+  height: clamp(22px, 4vw, 34px);
 }
 
-.fort-option:hover,
-.fort-option:focus-visible {
+.fort-option.active {
+  background: linear-gradient(135deg, #c75c08, #843000);
+  color: #fff5df;
+  border-color: #ffd080;
+  box-shadow:
+    0 0 16px #ff9c0060,
+    0 5px 14px #39250c40;
+}
+
+.fort-option:focus-visible,
+#intro button:focus-visible {
   outline: 3px solid #ffb347;
+  outline-offset: 3px;
 }
 
 /* Video intro */
@@ -163,7 +308,7 @@ main {
 #intro {
   position: fixed;
   inset: 0;
-  background: black;
+  background: #000;
   z-index: 10;
 }
 
@@ -176,27 +321,30 @@ main {
 #intro button {
   position: absolute;
   right: 20px;
-  border: none;
-  background: #ff9933;
-  color: #222;
+  border: 1px solid #ffe0a0;
+  background: #ffad43;
+  color: #29170d;
 }
 
 #skip {
   top: 20px;
-  padding: 12px 24px;
-  border-radius: 25px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-weight: 600;
 }
 
 #sound {
   bottom: 30px;
-  width: 70px;
-  height: 70px;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
 }
 
 .sound-icon {
-  display: inline-block;
-  font-size: 36px;
+  width: 34px;
+  height: 34px;
   animation: spin 3s linear infinite;
 }
 
@@ -206,11 +354,11 @@ main {
   }
 }
 
-/* Respect reduced-motion settings */
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .sound-icon,
-  .flag-cloth {
+  .flag-cloth,
+  .sound-icon {
     animation: none;
   }
 }
